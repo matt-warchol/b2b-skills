@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="B2B skills, for people who sell, not code. 20 small skills for sales, marketing and account management." width="100%">
+  <img src="assets/readme/hero.svg" alt="B2B skills, for people who sell, not code. 21 small skills for sales, marketing and account management." width="100%">
 </p>
 
 <h1 align="center">B2B skills</h1>
 
-<p align="center"><b>20 small AI skills for people who sell, market and keep clients.<br>No code. Use them every week.</b></p>
+<p align="center"><b>21 small AI skills for people who sell, market and keep clients.<br>No code. Use them every week.</b></p>
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#the-20-skills">The 20 skills</a> ·
+  <a href="#the-21-skills">The 21 skills</a> ·
   <a href="#see-one-run">See one run</a> ·
   <a href="#rules-every-skill-follows">Rules</a> ·
   <a href="#faq">FAQ</a> ·
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img alt="Skills" src="https://img.shields.io/badge/skills-20-141413?style=flat-square">
+  <img alt="Skills" src="https://img.shields.io/badge/skills-21-141413?style=flat-square">
   <img alt="Agent Skills compatible" src="https://img.shields.io/badge/Agent%20Skills-compatible-2F855A?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-141413?style=flat-square">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-8A8882?style=flat-square">
@@ -36,7 +36,7 @@ AI is great at that work, if it knows *how* it should be done. These skills are 
 - **Plain words:** written for people who are great at their job and don't want to learn prompting.
 - **Tested:** every skill has a worked example from a real test run in its `examples/` folder.
 
-## The 20 skills
+## The 21 skills
 
 Each skill has its own page with a copy-paste prompt and a full example on **[avo42.com/b2b-skills](https://avo42.com/b2b-skills)**. 🌐 = can do the clicks for you in your browser (with Claude in Chrome), asking before each save.
 
@@ -47,13 +47,14 @@ Each skill has its own page with a copy-paste prompt and a full example on **[av
 | [`tender-go-no-go`](skills/tender-go-no-go/SKILL.md) | Read one tender and decide in minutes: GO, GO WITH A PARTNER or NO-GO. | [County e-services tender: GO WITH A PARTNER](skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md) |
 | [`tender-buyer-questions`](skills/tender-buyer-questions/SKILL.md) | Clarification questions that remove risk and can lower the barriers. | [8 questions in the buyer's language](skills/tender-buyer-questions/examples/powiat-tarnogorski-e-services.md) |
 
-### Find and close deals (7)
+### Find and close deals (8)
 | Skill | What it does | Example |
 |---|---|---|
 | [`signal-finder`](skills/signal-finder/SKILL.md) | Which target companies have a fresh, dated reason to buy now, and what to say. | [6 software houses → 3 with a reason to talk](skills/signal-finder/examples/armiqo-polish-software-houses.md) |
 | [`meeting-prep`](skills/meeting-prep/SKILL.md) | One page before a call: news, priorities, your angle, questions, the next step. | [First call with a listed software house](skills/meeting-prep/examples/software-mansion-first-call.md) |
 | [`call-follow-up`](skills/call-follow-up/SKILL.md) | Messy call notes → follow-up email, CRM note, open questions. | [Discovery call](skills/call-follow-up/examples/discovery-call.md) |
 | [`reply-coach`](skills/reply-coach/SKILL.md) | A tricky email → what they want, the traps, three replies, which to send. | [Client wants 20% off the renewal](skills/reply-coach/examples/renewal-discount.md) |
+| [`proposal-creator`](skills/proposal-creator/SKILL.md) | Call notes → a 2-page proposal in your own brand (4 looks), three priced options, PDF. | [Pilot offer in Armiqo's brand](skills/proposal-creator/examples/armiqo-pilot.md) |
 | [`objection-replies`](skills/objection-replies/SKILL.md) | The real question behind an objection, answered for a call, email and chat. | ["We already use Salesforce"](skills/objection-replies/examples/already-use-salesforce.md) |
 | [`event-follow-up`](skills/event-follow-up/SKILL.md) | Badge scans and scribbles → hot/warm/later, personal emails, CRM import. | [8 contacts from a fair](skills/event-follow-up/examples/logistics-fair.md) |
 | [`pipeline-review`](skills/pipeline-review/SKILL.md) | Your CRM export → what to chase this week, what's at risk, an honest forecast. | [10 deals, €689k, gap to target](skills/pipeline-review/examples/weekly-review.md) |

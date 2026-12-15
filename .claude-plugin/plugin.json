@@ -1,8 +1,11 @@
 {
   "name": "b2b-skills",
-  "description": "20 small skills for sales, marketing and account management: public tenders, call follow-ups, client health, LinkedIn, directories, AI search, competitors, case studies.",
-  "version": "1.0.0",
-  "author": { "name": "Matt Warcholinski", "url": "https://avo42.com" },
+  "description": "21 small skills for sales, marketing and account management: public tenders, proposals, call follow-ups, client health, LinkedIn, directories, AI search, competitors, case studies.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Matt Warcholinski",
+    "url": "https://avo42.com"
+  },
   "homepage": "https://avo42.com/b2b-skills",
   "repository": "https://github.com/matt-warchol/b2b-skills",
   "license": "MIT"

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!--
+  TEST OUTPUT of the proposal-creator skill (15 Dec 2026): seller brand from armiqo.com,
+  client and call are fictional, prices are sample figures.
+
+  proposal-creator template: 2 A4 pages. Page 1 = the whole offer; page 2 = details.
+
+  HOW TO USE
+  1. Copy this file to offer.html.
+  2. Pick a look on <body>: look-founder | look-clean | look-dark | look-corporate.
+  3. Set the BRAND block below from the SELLER's website (the company sending the offer):
+     --brand (main/button colour), --brand-soft (light tint), --brand-dark (darkest brand tone),
+     --ink (text colour), fonts (load them in the <link> below). Keep max 2 colours + ink.
+  4. Logos: seller logo as inline SVG or base64 <img> in .seller-logo; client logo the same in
+     .client-logo, or keep the .client-word wordmark if you cannot get a clean logo file.
+  5. Replace every fictional line (Northwind Studio / Tidewell Logistics). If a page overflows,
+     the footer "1 / 2" disappears: cut words, never shrink the type.
+  6. Print to PDF: Chrome headless (see SKILL.md) or open in Chrome → Print → Save as PDF, margins none.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Armiqo × Kestrel Digital – pilot proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* ---------- BRAND (from armiqo.com, read 15 Dec 2026) ---------- */
+  :root {
+    --brand: #147348;        /* green accent on armiqo.com */
+    --brand-soft: #e5f3ea;   /* light green used behind highlights */
+    --brand-dark: #18271d;   /* dark green-black of the "Get in touch" button */
+    --ink: #0e0e0c;          /* site text colour */
+    --head-font: "Schibsted Grotesk", Arial, sans-serif;
+    --body-font: "Schibsted Grotesk", Arial, sans-serif;
+    --mono-font: ui-monospace, "JetBrains Mono", Menlo, monospace;
+    --radius: 10px;
+    --btn-radius: 999px;     /* pill buttons, as on the site */
+  }
+
+  /* ---------- shared layout (do not change per offer) ---------- */
+  :root { --muted: #5f6168; --line: #e4e4e7; --soft: #f4f4f5; --paper: #fff; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: var(--body-font); color: var(--ink); font-size: 10pt; line-height: 1.45;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #d4d4d8; }
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); position: relative;
+          overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+  .pad { padding: 0 18mm; }
+  h1, h2 { font-family: var(--head-font); margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: 25pt; line-height: 1.08; }
+  h2 { font-size: 15pt; line-height: 1.15; margin-bottom: 3mm; }
+  p { margin: 0 0 2mm; }
+  ul { margin: 0; padding-left: 4.5mm; } li { margin-bottom: 1.2mm; }
+  a { color: var(--brand); }
+  .kicker { font-size: 7.5pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0 0 1.5mm; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .block { margin-bottom: 6mm; }
+  .was { text-decoration: line-through; opacity: .55; font-weight: 500; }
+
+  .head { padding: 14mm 18mm 8mm; display: flex; gap: 8mm; align-items: stretch; position: relative; }
+  .head-main { flex: 1; display: flex; flex-direction: column; }
+  .brandline { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; margin-bottom: 9mm; gap: 4mm; }
+  .logos { display: flex; align-items: center; gap: 2.5mm; font-weight: 700; font-size: 11pt; }
+  .seller-logo { height: 7mm; max-width: 40mm; display: block; }
+  .seller-logo svg, .seller-logo img { height: 100%; width: auto; display: block; }
+  .client-logo { height: 7mm; max-width: 32mm; object-fit: contain; display: block; }
+  .client-word { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 1.5mm; padding: .6mm 2mm; font-size: 9pt; }
+  .x { color: var(--muted); font-weight: 400; }
+  .meta { text-align: right; color: var(--muted); line-height: 1.5; font-size: 8pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .lede { font-size: 11pt; color: var(--muted); margin-top: 3mm; }
+  .letter { display: none; }
+  .photo { flex: none; width: 34mm; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; font-family: var(--head-font); font-size: 18pt; color: var(--muted); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .no-photo .photo { display: none; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 0 18mm 7mm; }
+  .fact { background: var(--soft); border-radius: var(--radius); padding: 3mm 3.5mm; display: flex; flex-direction: column; }
+  .fact .n { font-family: var(--head-font); font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .fact .l { font-size: 7.5pt; color: var(--muted); }
+
+  .quote { font-style: italic; color: var(--muted); }
+  .offer { border: 2px solid var(--brand); border-radius: var(--radius); padding: 4.5mm 5mm; display: grid; grid-template-columns: 1.4fr 1fr; gap: 6mm; align-items: center; }
+  .offer .price { font-family: var(--head-font); font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .step { border-top: 2.5px solid var(--line); padding-top: 2mm; font-size: 8.5pt; }
+  .step.on { border-top-color: var(--brand); }
+  .step b { display: block; font-size: 9pt; }
+  .cta { margin: auto 18mm 0; display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+         background: var(--brand-dark); color: #fff; border-radius: var(--radius); padding: 4.5mm 5.5mm; }
+  .cta .btn { background: #fff; color: var(--brand-dark); border-radius: var(--btn-radius); padding: 2.5mm 4.5mm; font-weight: 600; text-decoration: none; white-space: nowrap; font-size: 9.5pt; }
+  .cta small { opacity: .8; }
+  .footer { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); padding: 5mm 18mm 8mm; }
+
+  .page2 { padding-top: 14mm; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 4.5mm 4mm; position: relative; font-size: 8.8pt; }
+  .plan.rec { border: 2px solid var(--brand); background: var(--brand-soft); }
+  .badge { position: absolute; top: -2.6mm; left: 4mm; background: var(--brand); color: #fff; font-size: 6.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .6mm 2.2mm; border-radius: 99px; }
+  .plan .name { font-family: var(--head-font); font-weight: 700; font-size: 11pt; }
+  .plan .for { color: var(--muted); font-size: 8pt; min-height: 8mm; margin: 1mm 0 2mm; }
+  .plan .price { font-family: var(--head-font); font-size: 17pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .plan .per { color: var(--muted); font-size: 7.5pt; margin-bottom: 2.5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { text-align: left; font-size: 7pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 0 2mm 1.5mm 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 1.8mm 2mm 1.8mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .person { display: flex; gap: 3mm; align-items: center; font-size: 8.8pt; }
+  .avatar { width: 14mm; height: 14mm; border-radius: 50%; overflow: hidden; background: var(--soft); flex: none; display: grid; place-items: center; font-weight: 700; color: var(--muted); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+
+  /* ---------- LOOK 1: founder letter (warm, personal; small firms, founder-led deals) ---------- */
+  .look-founder { --paper: #fbfaf7; --soft: #f1eee7; --line: #e3ded4; --muted: #5f5a52; --head-font: "Newsreader", Georgia, serif; }
+  .look-founder h1 { font-weight: 500; }
+  .look-founder h2, .look-founder .plan .name { font-weight: 500; }
+  .look-founder .head { padding: 0; gap: 0; }
+  .look-founder .photo { width: 62mm; height: 112mm; border-radius: 0; }
+  .look-founder .head-main { padding: 12mm 18mm 0 9mm; }
+  .look-founder.no-photo .head-main { padding-left: 18mm; }
+  .look-founder .lede { display: none; }
+  .look-founder .letter { display: block; font-size: 9.5pt; line-height: 1.5; margin-top: 4mm; }
+  .look-founder .letter .hi { font-family: "Newsreader", serif; font-style: italic; font-size: 13pt; margin-bottom: 1.5mm; }
+  .look-founder .letter .sig { font-family: "Newsreader", serif; font-style: italic; font-size: 15pt; color: var(--brand); margin: 1mm 0 0; }
+  .look-founder .facts { margin-top: 7mm; }
+  .look-founder .cta { background: var(--brand); }
+  .look-founder .cta .btn { color: var(--brand); }
+
+  /* ---------- LOOK 2: clean (facts first; tech and product buyers) ---------- */
+  .look-clean .kicker { font-family: var(--mono-font); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .look-clean .kicker::before { content: "→ "; }
+  .look-clean h1 { font-size: 27pt; letter-spacing: -0.035em; }
+  .look-clean .photo { width: 30mm; height: 40mm; }
+  .look-clean .facts { gap: 0; border-top: 1px solid var(--ink); padding-top: 3mm; }
+  .look-clean .fact { background: none; padding: 0 3mm 0 0; border-radius: 0; }
+  .look-clean .fact .l { font-family: var(--mono-font); font-size: 6.8pt; text-transform: uppercase; order: -1; margin-bottom: 1mm; }
+
+  /* ---------- LOOK 3: dark (premium, stands out; AI and product work) ---------- */
+  .look-dark .head { background: var(--brand-dark); color: #f4f4f5; padding-bottom: 10mm; overflow: hidden; }
+  .look-dark .head > * { position: relative; z-index: 1; }
+  .look-dark .head::before { content: ""; position: absolute; top: -90mm; left: 50%; width: 240mm; height: 160mm; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 45%, transparent), transparent); }
+  .look-dark .head::after { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 5mm 5mm; -webkit-mask-image: linear-gradient(#000, transparent 90%); mask-image: linear-gradient(#000, transparent 90%); }
+  .look-dark .kicker { font-family: var(--mono-font); font-weight: 400; letter-spacing: .14em; }
+  .look-dark .head .kicker { color: color-mix(in srgb, var(--brand) 45%, white); }
+  .look-dark .head .meta, .look-dark .head .lede, .look-dark .head .x { color: #a9aeb6; }
+  .look-dark .head .meta b { color: #f4f4f5; }
+  .look-dark .seller-logo { filter: brightness(0) invert(1); }
+  .look-dark .client-logo { background: #fff; padding: .8mm; border-radius: 1.5mm; }
+  .look-dark .photo { width: 40mm; height: 52mm; }
+  .look-dark h1 { font-weight: 700; font-size: 27pt; letter-spacing: -0.035em; }
+  .look-dark .facts { margin-top: 7mm; }
+  .look-dark .fact .n, .look-dark .offer .price, .look-dark .plan .price { color: var(--brand); }
+  .look-dark .offer { background: var(--brand-soft); }
+  .look-dark .cta .btn { background: var(--brand); color: #fff; }
+
+  /* ---------- LOOK 4: corporate (structured; procurement, boards, big companies) ---------- */
+  .look-corporate { --radius: 4px; }
+  .look-corporate .head { background: var(--brand); color: #fff; padding-bottom: 9mm; }
+  .look-corporate .head .kicker { color: #fff; opacity: .85; }
+  .look-corporate .head .meta, .look-corporate .head .lede, .look-corporate .head .x { color: rgba(255,255,255,.78); }
+  .look-corporate .head .meta b { color: #fff; }
+  .look-corporate .seller-logo { filter: brightness(0) invert(1); }
+  .look-corporate .client-logo { background: #fff; padding: .8mm; border-radius: 1.5mm; }
+  .look-corporate h1 { font-weight: 600; font-size: 24pt; letter-spacing: -0.01em; }
+  .look-corporate h1::before { content: ""; display: block; width: 14mm; height: 1.2mm; background: #fff; margin-bottom: 5mm; }
+  .look-corporate .photo { width: 32mm; height: 42mm; }
+  .look-corporate .facts { margin-top: 7mm; }
+  .look-corporate .fact { background: none; padding: 0; }
+  .look-corporate .fact .n { color: var(--brand); font-size: 17pt; }
+  .look-corporate h2 { font-weight: 600; }
+  .look-corporate .page2 h2.top { border-bottom: 2px solid var(--brand); padding-bottom: 2mm; }
+  .look-corporate .cta { background: var(--brand-dark); }
+</style>
+</head>
+<body class="look-dark no-photo">
+
+<!-- ================= PAGE 1: the whole offer on one page ================= -->
+<section class="page">
+  <div class="head">
+    <div class="photo">NS</div>
+    <div class="head-main">
+      <div class="brandline">
+        <div class="logos"><span class="seller-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238.15 54.49" ><g transform="translate(0 3.614)"><path d="M48.000 24.000C48.000 26.687 47.993 30.291 47.979 32.062C47.966 33.834 47.945 33.892 47.918 34.629C47.890 35.366 47.856 35.925 47.814 36.483C47.773 37.041 47.725 37.517 47.669 37.977C47.614 38.437 47.552 38.848 47.482 39.242C47.413 39.637 47.336 39.998 47.252 40.344C47.168 40.689 47.076 41.010 46.978 41.318C46.879 41.625 46.772 41.913 46.658 42.189C46.544 42.464 46.422 42.723 46.292 42.972C46.162 43.220 46.024 43.454 45.878 43.678C45.731 43.903 45.576 44.114 45.412 44.317C45.248 44.519 45.076 44.711 44.893 44.893C44.711 45.076 44.519 45.248 44.317 45.412C44.114 45.576 43.903 45.731 43.678 45.878C43.454 46.024 43.220 46.162 42.972 46.292C42.723 46.422 42.464 46.544 42.189 46.658C41.913 46.772 41.625 46.879 41.318 46.978C41.010 47.076 40.689 47.168 40.344 47.252C39.998 47.336 39.637 47.413 39.242 47.482C38.848 47.552 38.437 47.614 37.977 47.669C37.517 47.725 37.041 47.773 36.483 47.814C35.925 47.856 35.366 47.890 34.629 47.918C33.892 47.945 33.834 47.966 32.062 47.979C30.291 47.993 26.687 48.000 24.000 48.000C21.313 48.000 17.709 47.993 15.938 47.979C14.166 47.966 14.108 47.945 13.371 47.918C12.634 47.890 12.075 47.856 11.517 47.814C10.959 47.773 10.483 47.725 10.023 47.669C9.563 47.614 9.152 47.552 8.758 47.482C8.363 47.413 8.002 47.336 7.656 47.252C7.311 47.168 6.990 47.076 6.682 46.978C6.375 46.879 6.087 46.772 5.811 46.658C5.536 46.544 5.277 46.422 5.028 46.292C4.780 46.162 4.546 46.024 4.322 45.878C4.097 45.731 3.886 45.576 3.683 45.412C3.481 45.248 3.289 45.076 3.107 44.893C2.924 44.711 2.752 44.519 2.588 44.317C2.424 44.114 2.269 43.903 2.122 43.678C1.976 43.454 1.838 43.220 1.708 42.972C1.578 42.723 1.456 42.464 1.342 42.189C1.228 41.913 1.121 41.625 1.022 41.318C0.924 41.010 0.832 40.689 0.748 40.344C0.664 39.998 0.587 39.637 0.518 39.242C0.448 38.848 0.386 38.437 0.331 37.977C0.275 37.517 0.227 37.041 0.186 36.483C0.144 35.925 0.110 35.366 0.082 34.629C0.055 33.892 0.034 33.834 0.021 32.062C0.007 30.291 0.000 26.687 0.000 24.000C0.000 21.313 0.007 17.709 0.021 15.938C0.034 14.166 0.055 14.108 0.082 13.371C0.110 12.634 0.144 12.075 0.186 11.517C0.227 10.959 0.275 10.483 0.331 10.023C0.386 9.563 0.448 9.152 0.518 8.758C0.587 8.363 0.664 8.002 0.748 7.656C0.832 7.311 0.924 6.990 1.022 6.682C1.121 6.375 1.228 6.087 1.342 5.811C1.456 5.536 1.578 5.277 1.708 5.028C1.838 4.780 1.976 4.546 2.122 4.322C2.269 4.097 2.424 3.886 2.588 3.683C2.752 3.481 2.924 3.289 3.107 3.107C3.289 2.924 3.481 2.752 3.683 2.588C3.886 2.424 4.097 2.269 4.322 2.122C4.546 1.976 4.780 1.838 5.028 1.708C5.277 1.578 5.536 1.456 5.811 1.342C6.087 1.228 6.375 1.121 6.682 1.022C6.990 0.924 7.311 0.832 7.656 0.748C8.002 0.664 8.363 0.587 8.758 0.518C9.152 0.448 9.563 0.386 10.023 0.331C10.483 0.275 10.959 0.227 11.517 0.186C12.075 0.144 12.634 0.110 13.371 0.082C14.108 0.055 14.166 0.034 15.938 0.021C17.709 0.007 21.313 0.000 24.000 0.000C26.687 0.000 30.291 0.007 32.062 0.021C33.834 0.034 33.892 0.055 34.629 0.082C35.366 0.110 35.925 0.144 36.483 0.186C37.041 0.227 37.517 0.275 37.977 0.331C38.437 0.386 38.848 0.448 39.242 0.518C39.637 0.587 39.998 0.664 40.344 0.748C40.689 0.832 41.010 0.924 41.318 1.022C41.625 1.121 41.913 1.228 42.189 1.342C42.464 1.456 42.723 1.578 42.972 1.708C43.220 1.838 43.454 1.976 43.678 2.122C43.903 2.269 44.114 2.424 44.317 2.588C44.519 2.752 44.711 2.924 44.893 3.107C45.076 3.289 45.248 3.481 45.412 3.683C45.576 3.886 45.731 4.097 45.878 4.322C46.024 4.546 46.162 4.780 46.292 5.028C46.422 5.277 46.544 5.536 46.658 5.811C46.772 6.087 46.879 6.375 46.978 6.682C47.076 6.990 47.168 7.311 47.252 7.656C47.336 8.002 47.413 8.363 47.482 8.758C47.552 9.152 47.614 9.563 47.669 10.023C47.725 10.483 47.773 10.959 47.814 11.517C47.856 12.075 47.890 12.634 47.918 13.371C47.945 14.108 47.966 14.166 47.979 15.938C47.993 17.709 48.000 21.313 48.000 24.000Z" fill="#0E0E0C"/><circle cx="19.125" cy="24" r="9.25" fill="none" stroke="#FFFFFF" stroke-width="5.5"/><path d="M28.375 14.75v18.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/><circle cx="37.375" cy="32.5" r="3.5" fill="#7FD1A4"/><path transform="translate(0 0)" fill="#0E0E0C" d="M75.64931818181819 39.48295454545455C80.53568181818181 39.48295454545455 83.06409090909091 37.4375 84.48454545454545 34.76704545454545H84.59818181818181V39.0H91.64363636363636V18.545454545454547C91.64363636363636 12.295454545454547 87.01295454545455 8.403409090909093 79.20045454545455 8.403409090909093C71.35954545454545 8.403409090909093 66.47318181818181 12.352272727272727 66.13227272727272 18.31818181818182H73.03568181818181C73.23454545454545 15.789772727272727 75.56409090909091 13.97159090909091 79.0584090909091 13.97159090909091C82.4959090909091 13.97159090909091 84.54136363636364 15.789772727272727 84.54136363636364 18.34659090909091V18.573863636363637C84.54136363636364 20.619318181818183 82.63795454545455 20.704545454545457 77.06977272727272 21.329545454545457C70.87659090909091 21.982954545454547 65.28 23.65909090909091 65.28 30.477272727272727C65.28 36.47159090909091 69.6834090909091 39.48295454545455 75.64931818181819 39.48295454545455ZM77.41068181818181 34.17045454545455C74.28568181818181 34.17045454545455 72.26863636363636 32.77840909090909 72.26863636363636 30.420454545454547C72.26863636363636 27.69318181818182 74.88227272727272 26.585227272727273 77.95045454545455 26.13068181818182C80.905 25.676136363636363 83.68909090909091 25.22159090909091 84.56977272727272 24.653409090909093V27.892045454545453C84.56977272727272 31.386363636363637 82.09818181818181 34.17045454545455 77.41068181818181 34.17045454545455Z M96.52431818181819 39.0H103.6834090909091V22.011363636363637C103.6834090909091 17.323863636363637 106.32545454545455 14.96590909090909 109.73454545454545 14.96590909090909C111.155 14.96590909090909 112.57545454545455 15.107954545454547 113.11522727272728 15.19318181818182V8.829545454545457C112.54704545454545 8.772727272727273 111.75159090909091 8.715909090909093 110.78568181818181 8.715909090909093C106.92204545454545 8.715909090909093 104.6209090909091 10.53409090909091 103.51295454545455 13.97159090909091H103.42772727272727V9.0H96.52431818181819Z M116.0925 39.0H123.25159090909091V21.102272727272727C123.25159090909091 16.8125 126.00727272727272 14.482954545454547 129.2459090909091 14.482954545454547C132.42772727272728 14.482954545454547 134.70045454545453 16.613636363636363 134.70045454545453 19.88068181818182V39.0H141.6606818181818V20.59090909090909C141.6606818181818 17.011363636363637 143.905 14.482954545454547 147.54136363636363 14.482954545454547C150.60954545454544 14.482954545454547 153.10954545454544 16.244318181818183 153.10954545454544 20.22159090909091V39.0H160.29704545454544V19.198863636363637C160.29704545454544 12.153409090909093 155.92204545454544 8.403409090909093 150.24022727272728 8.403409090909093C145.86522727272728 8.403409090909093 142.2856818181818 10.619318181818183 140.69477272727272 14.085227272727273C139.44477272727272 10.647727272727273 136.1209090909091 8.403409090909093 132.0584090909091 8.403409090909093C128.28 8.403409090909093 124.8425 10.335227272727273 123.02431818181817 14.198863636363637V9.0H116.0925Z M165.17772727272725 39.0H172.33681818181816V9.0H165.17772727272725ZM168.7572727272727 4.539772727272727C171.20045454545453 4.539772727272727 173.04704545454544 2.7784090909090935 173.04704545454544 0.44886363636364024C173.04704545454544 -1.8522727272727266 171.20045454545453 -3.6136363636363598 168.7572727272727 -3.6136363636363598C166.31409090909088 -3.6136363636363598 164.46749999999997 -1.8522727272727266 164.46749999999997 0.44886363636364024C164.46749999999997 2.7784090909090935 166.31409090909088 4.539772727272727 168.7572727272727 4.539772727272727Z M205.03 50.875V9.0H197.98454545454544V13.176136363636363H197.8709090909091C196.0243181818182 9.994318181818183 192.67204545454544 8.403409090909093 188.78 8.403409090909093C181.08113636363638 8.403409090909093 175.85386363636363 14.738636363636363 175.85386363636363 23.97159090909091C175.85386363636363 33.31818181818182 180.9959090909091 39.59659090909091 188.8368181818182 39.59659090909091C192.75727272727272 39.59659090909091 195.9106818181818 37.89204545454545 197.7856818181818 34.48295454545455H197.8709090909091V50.875ZM190.51295454545453 33.60227272727273C186.08113636363638 33.60227272727273 183.0981818181818 30.19318181818182 183.0981818181818 23.97159090909091C183.0981818181818 17.77840909090909 186.08113636363638 14.340909090909093 190.51295454545453 14.340909090909093C195.20045454545453 14.340909090909093 198.26863636363635 18.147727272727273 198.26863636363635 23.97159090909091C198.26863636363635 29.823863636363637 195.20045454545453 33.60227272727273 190.51295454545453 33.60227272727273Z M223.3481818181818 39.68181818181818C232.1834090909091 39.68181818181818 238.14931818181816 33.34659090909091 238.14931818181816 24.028409090909093C238.14931818181816 14.710227272727273 232.1834090909091 8.31818181818182 223.3481818181818 8.31818181818182C214.51295454545453 8.31818181818182 208.54704545454544 14.710227272727273 208.54704545454544 24.028409090909093C208.54704545454544 33.34659090909091 214.51295454545453 39.68181818181818 223.3481818181818 39.68181818181818ZM223.3481818181818 33.6875C218.7175 33.6875 215.79136363636363 30.022727272727273 215.79136363636363 24.028409090909093C215.79136363636363 18.00568181818182 218.7459090909091 14.3125 223.3481818181818 14.3125C227.92204545454544 14.3125 230.8765909090909 18.03409090909091 230.8765909090909 24.028409090909093C230.8765909090909 29.99431818181818 227.95045454545453 33.6875 223.3481818181818 33.6875Z"/></g></svg></span><span class="x">×</span><span class="client-word">Kestrel</span></div>
+        <div class="meta">For <b>Ola Nowicka</b>, CEO · From <b>Matt Warcholinski</b><br>15 Dec 2026 · valid until <b>8 Jan 2027</b></div>
+      </div>
+      <p class="kicker">Proposal · 3-month pilot</p>
+      <h1>Every big client gets a growth plan, not just a delivery plan</h1>
+      <p class="lede">A 3-month Armiqo pilot on your 5 largest accounts, inside Slack.</p>
+      <div class="letter">
+        <p class="hi">Dana,</p>
+        <p>thank you for the open call on 11 December. Three of your people answer payment emails all day; that is fixable before summer. Everything is on this page; details are on page 2.</p>
+        <p class="sig">Sam</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="n"><span class="was" style="font-size:10pt">€990</span> €690</div><div class="l">per month, netto</div></div>
+    <div class="fact"><div class="n">3 months</div><div class="l">Jan – Mar 2027</div></div>
+    <div class="fact"><div class="n">Week 1</div><div class="l">5 account plans live</div></div>
+    <div class="fact"><div class="n">5 / 5</div><div class="l">accounts with a QBR (target)</div></div>
+  </div>
+
+  <div class="pad">
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">What we heard on 12 Dec</p>
+        <ul>
+          <li><span class="quote">"We found out a client was leaving from their procurement."</span></li>
+          <li><span class="quote">"Account plans live in people's heads."</span></li>
+          <li><span class="quote">"Nobody opens the CRM after the deal is signed."</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker">What we propose</p>
+        <ul>
+          <li>A live plan per key client: goals, people, risks, next step.</li>
+          <li>A short morning nudge in Slack for each account owner.</li>
+          <li>A QBR draft per account each quarter, built from the plan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="offer block">
+      <div>
+        <p class="kicker">Our recommendation: Pilot</p>
+        <p style="margin:0">5 accounts, 3 months, setup with your account managers. Onboarding €0. Smaller and bigger options on page 2.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="price"><span class="was" style="font-size:12pt">€990</span> €690<span style="font-size:10pt;font-weight:500"> /month</span></div>
+        <div class="muted" style="font-size:8pt">€2,070 for the pilot, netto</div>
+      </div>
+    </div>
+
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">How we'll know it worked</p>
+        <ul style="font-size:9pt">
+          <li>All 5 key accounts have a plan your team updates weekly</li>
+          <li>A QBR held with each of them by end of March</li>
+        </ul>
+        <p class="muted" style="font-size:8.5pt; margin-top:1.5mm">Targets we track together, not promises.</p>
+      </div>
+      <div>
+        <p class="kicker">Plan</p>
+        <div class="steps">
+          <div class="step on"><b>Week 1</b>5 plans with your AMs</div>
+          <div class="step on"><b>Week 2</b>Slack nudges start</div>
+          <div class="step"><b>Feb</b>first QBR drafts</div>
+          <div class="step"><b>Mar</b>review, decide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><strong>Next step:</strong> 30 minutes to pick an option; we can start on 7 January.<br><small>Or just reply "Pilot, go". m@avo42.com</small></div>
+    <a class="btn" href="#">Book 30 min →</a>
+  </div>
+  <div class="footer"><span>Armiqo for Kestrel Digital</span><span>1 / 2</span></div>
+</section>
+
+<!-- ================= PAGE 2: details ================= -->
+<section class="page page2">
+  <div class="pad">
+    <section class="block">
+      <p class="kicker">Options</p>
+      <h2 class="top">Three ways to start. We recommend Pilot.</h2>
+      <div class="plans" style="margin-top:5mm">
+        <div class="plan">
+          <div class="name">Starter</div>
+          <div class="for">Try it on your 2 biggest clients.</div>
+          <div class="price">€390</div><div class="per">per month · 3 months</div>
+          <ul><li>2 account plans</li><li>Slack nudges</li><li>Self-serve setup</li></ul>
+        </div>
+        <div class="plan rec">
+          <span class="badge">Recommended</span>
+          <div class="name">Pilot</div>
+          <div class="for">Your 5 largest accounts, set up with your team.</div>
+          <div class="price"><span class="was" style="font-size:11pt">€990</span> €690</div><div class="per">per month · 3 months</div>
+          <ul><li>Everything in Starter, 5 accounts</li><li>Setup session with your AMs</li><li>QBR drafts each quarter</li><li><strong>Onboarding €0</strong></li></ul>
+        </div>
+        <div class="plan">
+          <div class="name">Team</div>
+          <div class="for">Every client with an account owner.</div>
+          <div class="price">€1,490</div><div class="per">per month · up to 25 accounts</div>
+          <ul><li>Everything in Pilot</li><li>Up to 25 accounts</li><li>Monthly review with us</li></ul>
+        </div>
+      </div>
+      <p class="muted" style="font-size:8pt; margin-top:2.5mm">Netto in EUR, + VAT. Monthly invoice, 14 days. After the pilot: Pilot continues at €990/month or you stop. Sample prices for this example.</p>
+    </section>
+
+    <section class="block">
+      <p class="kicker">Success measures</p>
+      <table>
+        <tr><th>#</th><th>Measure</th><th>Today</th><th>Target</th></tr>
+        <tr><td>1</td><td>Key accounts with a written plan</td><td>0 of 5</td><td>5 of 5</td></tr>
+        <tr><td>2</td><td>Plans updated in the last 7 days</td><td>–</td><td>4 of 5 each week</td></tr>
+        <tr><td>3</td><td>QBRs held with key accounts</td><td>1 last year</td><td>5 by end of March</td></tr>
+      </table>
+    </section>
+
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">What we need from you</p>
+        <ul><li>5 account owners, 15 minutes a week each</li><li>A 60-minute setup session in week 1</li><li>Slack admin approval for the Armiqo app</li></ul>
+      </div>
+      <div>
+        <p class="kicker">Data and contract</p>
+        <ul><li>Your data stays in the EU</li><li>DPA signed with the order</li><li>Stop at the end of any month</li></ul>
+      </div>
+    </div>
+
+    <section class="block">
+      <p class="kicker">Next steps</p>
+      <table>
+        <tr><th>Step</th><th>Who</th><th>When</th></tr>
+        <tr><td>30-min call: questions, pick an option</td><td>Ola + Matt</td><td>by 19 Dec</td></tr>
+        <tr><td>Order + DPA for e-signature</td><td>Matt</td><td>22 Dec</td></tr>
+        <tr><td>Pick the 5 accounts and their owners</td><td>Kestrel</td><td>by 5 Jan</td></tr>
+        <tr><td>Setup session, first plans</td><td>both</td><td>7 Jan</td></tr>
+      </table>
+    </section>
+
+    <section class="block">
+      <p class="kicker">Who works with you</p>
+      <div class="team">
+        <div class="person"><div class="avatar">MW</div><div><strong>Matt Warcholinski</strong>, founder<br><span class="muted">grew an agency to 110 people; your contact</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer" style="margin-top:auto"><span>Armiqo for Kestrel Digital</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>

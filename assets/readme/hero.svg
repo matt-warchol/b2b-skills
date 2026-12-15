@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
   <title id="t">b2b-skills by avo42</title>
-  <desc id="d">20 small AI skills for people in sales, marketing and account management.</desc>
+  <desc id="d">21 small AI skills for people in sales, marketing and account management.</desc>
   <defs>
     <radialGradient id="glow" cx="72%" cy="40%" r="60%">
       <stop offset="0" stop-color="#E2D4B8" stop-opacity=".75"/>
@@ -24,7 +24,7 @@
     <text x="72" y="262" font-size="56" letter-spacing="-1.5">for people who sell, not code.</text>
   </g>
   <g font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#3D3C39">
-    <text x="72" y="328">20 small skills for sales, marketing and account management.</text>
+    <text x="72" y="328">21 small skills for sales, marketing and account management.</text>
     <text x="72" y="358">Tenders, calls, clients, LinkedIn, AI search. Use them every week.</text>
   </g>
   <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#141413">

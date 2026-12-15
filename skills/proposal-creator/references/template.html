@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  proposal-creator template: 2 A4 pages. Page 1 = the whole offer; page 2 = details.
+
+  HOW TO USE
+  1. Copy this file to offer.html.
+  2. Pick a look on <body>: look-founder | look-clean | look-dark | look-corporate.
+  3. Set the BRAND block below from the SELLER's website (the company sending the offer):
+     --brand (main/button colour), --brand-soft (light tint), --brand-dark (darkest brand tone),
+     --ink (text colour), fonts (load them in the <link> below). Keep max 2 colours + ink.
+  4. Logos: seller logo as inline SVG or base64 <img> in .seller-logo; client logo the same in
+     .client-logo, or keep the .client-word wordmark if you cannot get a clean logo file.
+  5. Replace every fictional line (Northwind Studio / Tidewell Logistics). If a page overflows,
+     the footer "1 / 2" disappears: cut words, never shrink the type.
+  6. Print to PDF: Chrome headless (see SKILL.md) or open in Chrome → Print → Save as PDF, margins none.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Studio × Tidewell Logistics – proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* ---------- BRAND (from the seller's website) ---------- */
+  :root {
+    --brand: #2453d6;        /* main colour: buttons, highlights */
+    --brand-soft: #eaf0fd;   /* ~10% tint of --brand */
+    --brand-dark: #0d1530;   /* darkest brand tone: dark header, CTA */
+    --ink: #16171a;          /* body text */
+    --head-font: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --body-font: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono-font: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --radius: 12px;          /* match the site: 0–4px sharp, 8–14px soft */
+    --btn-radius: 999px;     /* match the site's buttons */
+  }
+
+  /* ---------- shared layout (do not change per offer) ---------- */
+  :root { --muted: #5f6168; --line: #e4e4e7; --soft: #f4f4f5; --paper: #fff; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: var(--body-font); color: var(--ink); font-size: 10pt; line-height: 1.45;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #d4d4d8; }
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); position: relative;
+          overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+  .pad { padding: 0 18mm; }
+  h1, h2 { font-family: var(--head-font); margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: 25pt; line-height: 1.08; }
+  h2 { font-size: 15pt; line-height: 1.15; margin-bottom: 3mm; }
+  p { margin: 0 0 2mm; }
+  ul { margin: 0; padding-left: 4.5mm; } li { margin-bottom: 1.2mm; }
+  a { color: var(--brand); }
+  .kicker { font-size: 7.5pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0 0 1.5mm; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .block { margin-bottom: 6mm; }
+  .was { text-decoration: line-through; opacity: .55; font-weight: 500; }
+
+  .head { padding: 14mm 18mm 8mm; display: flex; gap: 8mm; align-items: stretch; position: relative; }
+  .head-main { flex: 1; display: flex; flex-direction: column; }
+  .brandline { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; margin-bottom: 9mm; gap: 4mm; }
+  .logos { display: flex; align-items: center; gap: 2.5mm; font-weight: 700; font-size: 11pt; }
+  .seller-logo { height: 7mm; max-width: 40mm; display: block; }
+  .seller-logo svg, .seller-logo img { height: 100%; width: auto; display: block; }
+  .client-logo { height: 7mm; max-width: 32mm; object-fit: contain; display: block; }
+  .client-word { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 1.5mm; padding: .6mm 2mm; font-size: 9pt; }
+  .x { color: var(--muted); font-weight: 400; }
+  .meta { text-align: right; color: var(--muted); line-height: 1.5; font-size: 8pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .lede { font-size: 11pt; color: var(--muted); margin-top: 3mm; }
+  .letter { display: none; }
+  .photo { flex: none; width: 34mm; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; font-family: var(--head-font); font-size: 18pt; color: var(--muted); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .no-photo .photo { display: none; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 0 18mm 7mm; }
+  .fact { background: var(--soft); border-radius: var(--radius); padding: 3mm 3.5mm; display: flex; flex-direction: column; }
+  .fact .n { font-family: var(--head-font); font-size: 15pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .fact .l { font-size: 7.5pt; color: var(--muted); }
+
+  .quote { font-style: italic; color: var(--muted); }
+  .offer { border: 2px solid var(--brand); border-radius: var(--radius); padding: 4.5mm 5mm; display: grid; grid-template-columns: 1.4fr 1fr; gap: 6mm; align-items: center; }
+  .offer .price { font-family: var(--head-font); font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .step { border-top: 2.5px solid var(--line); padding-top: 2mm; font-size: 8.5pt; }
+  .step.on { border-top-color: var(--brand); }
+  .step b { display: block; font-size: 9pt; }
+  .cta { margin: auto 18mm 0; display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+         background: var(--brand-dark); color: #fff; border-radius: var(--radius); padding: 4.5mm 5.5mm; }
+  .cta .btn { background: #fff; color: var(--brand-dark); border-radius: var(--btn-radius); padding: 2.5mm 4.5mm; font-weight: 600; text-decoration: none; white-space: nowrap; font-size: 9.5pt; }
+  .cta small { opacity: .8; }
+  .footer { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); padding: 5mm 18mm 8mm; }
+
+  .page2 { padding-top: 14mm; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 4.5mm 4mm; position: relative; font-size: 8.8pt; }
+  .plan.rec { border: 2px solid var(--brand); background: var(--brand-soft); }
+  .badge { position: absolute; top: -2.6mm; left: 4mm; background: var(--brand); color: #fff; font-size: 6.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .6mm 2.2mm; border-radius: 99px; }
+  .plan .name { font-family: var(--head-font); font-weight: 700; font-size: 11pt; }
+  .plan .for { color: var(--muted); font-size: 8pt; min-height: 8mm; margin: 1mm 0 2mm; }
+  .plan .price { font-family: var(--head-font); font-size: 17pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .plan .per { color: var(--muted); font-size: 7.5pt; margin-bottom: 2.5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { text-align: left; font-size: 7pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 0 2mm 1.5mm 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 1.8mm 2mm 1.8mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .person { display: flex; gap: 3mm; align-items: center; font-size: 8.8pt; }
+  .avatar { width: 14mm; height: 14mm; border-radius: 50%; overflow: hidden; background: var(--soft); flex: none; display: grid; place-items: center; font-weight: 700; color: var(--muted); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+
+  /* ---------- LOOK 1: founder letter (warm, personal; small firms, founder-led deals) ---------- */
+  .look-founder { --paper: #fbfaf7; --soft: #f1eee7; --line: #e3ded4; --muted: #5f5a52; --head-font: "Newsreader", Georgia, serif; }
+  .look-founder h1 { font-weight: 500; }
+  .look-founder h2, .look-founder .plan .name { font-weight: 500; }
+  .look-founder .head { padding: 0; gap: 0; }
+  .look-founder .photo { width: 62mm; height: 112mm; border-radius: 0; }
+  .look-founder .head-main { padding: 12mm 18mm 0 9mm; }
+  .look-founder.no-photo .head-main { padding-left: 18mm; }
+  .look-founder .lede { display: none; }
+  .look-founder .letter { display: block; font-size: 9.5pt; line-height: 1.5; margin-top: 4mm; }
+  .look-founder .letter .hi { font-family: "Newsreader", serif; font-style: italic; font-size: 13pt; margin-bottom: 1.5mm; }
+  .look-founder .letter .sig { font-family: "Newsreader", serif; font-style: italic; font-size: 15pt; color: var(--brand); margin: 1mm 0 0; }
+  .look-founder .facts { margin-top: 7mm; }
+  .look-founder .cta { background: var(--brand); }
+  .look-founder .cta .btn { color: var(--brand); }
+
+  /* ---------- LOOK 2: clean (facts first; tech and product buyers) ---------- */
+  .look-clean .kicker { font-family: var(--mono-font); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .look-clean .kicker::before { content: "→ "; }
+  .look-clean h1 { font-size: 27pt; letter-spacing: -0.035em; }
+  .look-clean .photo { width: 30mm; height: 40mm; }
+  .look-clean .facts { gap: 0; border-top: 1px solid var(--ink); padding-top: 3mm; }
+  .look-clean .fact { background: none; padding: 0 3mm 0 0; border-radius: 0; }
+  .look-clean .fact .l { font-family: var(--mono-font); font-size: 6.8pt; text-transform: uppercase; order: -1; margin-bottom: 1mm; }
+
+  /* ---------- LOOK 3: dark (premium, stands out; AI and product work) ---------- */
+  .look-dark .head { background: var(--brand-dark); color: #f4f4f5; padding-bottom: 10mm; overflow: hidden; }
+  .look-dark .head > * { position: relative; z-index: 1; }
+  .look-dark .head::before { content: ""; position: absolute; top: -90mm; left: 50%; width: 240mm; height: 160mm; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 45%, transparent), transparent); }
+  .look-dark .head::after { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 5mm 5mm; -webkit-mask-image: linear-gradient(#000, transparent 90%); mask-image: linear-gradient(#000, transparent 90%); }
+  .look-dark .kicker { font-family: var(--mono-font); font-weight: 400; letter-spacing: .14em; }
+  .look-dark .head .kicker { color: color-mix(in srgb, var(--brand) 45%, white); }
+  .look-dark .head .meta, .look-dark .head .lede, .look-dark .head .x { color: #a9aeb6; }
+  .look-dark .head .meta b { color: #f4f4f5; }
+  .look-dark .seller-logo { filter: brightness(0) invert(1); }
+  .look-dark .client-logo { background: #fff; padding: .8mm; border-radius: 1.5mm; }
+  .look-dark .photo { width: 40mm; height: 52mm; }
+  .look-dark h1 { font-weight: 700; font-size: 27pt; letter-spacing: -0.035em; }
+  .look-dark .facts { margin-top: 7mm; }
+  .look-dark .fact .n, .look-dark .offer .price, .look-dark .plan .price { color: var(--brand); }
+  .look-dark .offer { background: var(--brand-soft); }
+  .look-dark .cta .btn { background: var(--brand); color: #fff; }
+
+  /* ---------- LOOK 4: corporate (structured; procurement, boards, big companies) ---------- */
+  .look-corporate { --radius: 4px; }
+  .look-corporate .head { background: var(--brand); color: #fff; padding-bottom: 9mm; }
+  .look-corporate .head .kicker { color: #fff; opacity: .85; }
+  .look-corporate .head .meta, .look-corporate .head .lede, .look-corporate .head .x { color: rgba(255,255,255,.78); }
+  .look-corporate .head .meta b { color: #fff; }
+  .look-corporate .seller-logo { filter: brightness(0) invert(1); }
+  .look-corporate .client-logo { background: #fff; padding: .8mm; border-radius: 1.5mm; }
+  .look-corporate h1 { font-weight: 600; font-size: 24pt; letter-spacing: -0.01em; }
+  .look-corporate h1::before { content: ""; display: block; width: 14mm; height: 1.2mm; background: #fff; margin-bottom: 5mm; }
+  .look-corporate .photo { width: 32mm; height: 42mm; }
+  .look-corporate .facts { margin-top: 7mm; }
+  .look-corporate .fact { background: none; padding: 0; }
+  .look-corporate .fact .n { color: var(--brand); font-size: 17pt; }
+  .look-corporate h2 { font-weight: 600; }
+  .look-corporate .page2 h2.top { border-bottom: 2px solid var(--brand); padding-bottom: 2mm; }
+  .look-corporate .cta { background: var(--brand-dark); }
+</style>
+</head>
+<body class="look-clean no-photo">
+
+<!-- ================= PAGE 1: the whole offer on one page ================= -->
+<section class="page">
+  <div class="head">
+    <div class="photo">NS</div>
+    <div class="head-main">
+      <div class="brandline">
+        <div class="logos"><span class="seller-logo"><svg viewBox="0 0 120 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="currentColor"/><text x="32" y="18" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="currentColor">Northwind</text></svg></span><span class="x">×</span><span class="client-word">Tidewell</span></div>
+        <div class="meta">For <b>Dana Reyes</b>, COO · From <b>Sam Kowal</b><br>15 Dec 2026 · valid until <b>29 Dec 2026</b></div>
+      </div>
+      <p class="kicker">Proposal · customer portal</p>
+      <h1>Carriers see their payment status without calling you</h1>
+      <p class="lede">A carrier portal connected to your SAP, live before the June peak.</p>
+      <div class="letter">
+        <p class="hi">Dana,</p>
+        <p>thank you for the open call on 11 December. Three of your people answer payment emails all day; that is fixable before summer. Everything is on this page; details are on page 2.</p>
+        <p class="sig">Sam</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="n">€48,000</div><div class="l">fixed price, netto</div></div>
+    <div class="fact"><div class="n">14 weeks</div><div class="l">Jan – Apr 2027</div></div>
+    <div class="fact"><div class="n">Week 3</div><div class="l">first carriers see payments</div></div>
+    <div class="fact"><div class="n">−80%</div><div class="l">status emails (target)</div></div>
+  </div>
+
+  <div class="pad">
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">What we heard on 11 Dec</p>
+        <ul>
+          <li><span class="quote">"The portal is held together with tape."</span></li>
+          <li><span class="quote">"Three people answer 'where's my payment?' all day."</span></li>
+          <li><span class="quote">"We tried a SaaS. Too rigid."</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker">What we propose</p>
+        <ul>
+          <li>Payment status in the portal the moment finance approves it.</li>
+          <li>Built on your SAP data; no new system for finance.</li>
+          <li>Rolled out with your dispatchers, carrier by carrier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="offer block">
+      <div>
+        <p class="kicker">Our recommendation: Portal</p>
+        <p style="margin:0">Portal + SAP integration + rollout support. Discovery workshop €0 (normally €3,000). Smaller and bigger options on page 2.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="price"><span class="was" style="font-size:12pt">€52,000</span> €48,000</div>
+        <div class="muted" style="font-size:8pt">fixed price, 3 milestones, netto</div>
+      </div>
+    </div>
+
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">How we'll know it worked</p>
+        <ul style="font-size:9pt">
+          <li>Status emails down 80% within 8 weeks of go-live</li>
+          <li>2 of 3 people back on carrier onboarding</li>
+        </ul>
+        <p class="muted" style="font-size:8.5pt; margin-top:1.5mm">Measured together from your inbox data; a target, not a promise.</p>
+      </div>
+      <div>
+        <p class="kicker">Plan</p>
+        <div class="steps">
+          <div class="step on"><b>Week 1</b>workshop with dispatch</div>
+          <div class="step on"><b>Week 3</b>first carriers live</div>
+          <div class="step"><b>Week 8</b>SAP payments live</div>
+          <div class="step"><b>Week 14</b>all carriers, handover</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><strong>Next step:</strong> 30 minutes to pick an option; we can start on 7 January.<br><small>Or just reply "Portal, go". sam@northwind.example</small></div>
+    <a class="btn" href="#">Book 30 min →</a>
+  </div>
+  <div class="footer"><span>Northwind Studio for Tidewell Logistics</span><span>1 / 2</span></div>
+</section>
+
+<!-- ================= PAGE 2: details ================= -->
+<section class="page page2">
+  <div class="pad">
+    <section class="block">
+      <p class="kicker">Options</p>
+      <h2 class="top">Three ways to start. We recommend Portal.</h2>
+      <div class="plans" style="margin-top:5mm">
+        <div class="plan">
+          <div class="name">Status page</div>
+          <div class="for">Stop the emails first, integrate later.</div>
+          <div class="price">€19,000</div><div class="per">fixed · 6 weeks</div>
+          <ul><li>Payment status page from a daily SAP export</li><li>Carrier login</li><li>Handover</li></ul>
+        </div>
+        <div class="plan rec">
+          <span class="badge">Recommended</span>
+          <div class="name">Portal</div>
+          <div class="for">Live status from SAP, rolled out with dispatch.</div>
+          <div class="price">€48,000</div><div class="per">fixed · 14 weeks</div>
+          <ul><li>Everything in Status page</li><li>Live SAP integration</li><li>Rollout with dispatchers</li><li><strong>Workshop €0</strong></li></ul>
+        </div>
+        <div class="plan">
+          <div class="name">Portal + care</div>
+          <div class="for">Portal plus a team that keeps improving it.</div>
+          <div class="price">€48,000</div><div class="per">+ €2,500 / month after go-live</div>
+          <ul><li>Everything in Portal</li><li>Monthly improvements</li><li>Support, response next business day</li></ul>
+        </div>
+      </div>
+      <p class="muted" style="font-size:8pt; margin-top:2.5mm">Netto in EUR, + VAT. Invoiced in 3 milestones (30 / 40 / 30%), 14 days. Example figures.</p>
+    </section>
+
+    <section class="block">
+      <p class="kicker">Success measures</p>
+      <table>
+        <tr><th>#</th><th>Measure</th><th>Today</th><th>Target</th></tr>
+        <tr><td>1</td><td>Carrier status emails per month</td><td>~600</td><td>under 120</td></tr>
+        <tr><td>2</td><td>People answering status emails</td><td>3</td><td>1</td></tr>
+        <tr><td>3</td><td>Carriers active in the portal</td><td>–</td><td>80%</td></tr>
+      </table>
+    </section>
+
+    <div class="grid2 block">
+      <div>
+        <p class="kicker">What we need from you</p>
+        <ul><li>A product owner, 2 hours a week</li><li>SAP access for one integration user</li><li>Two dispatchers for the week-1 workshop</li></ul>
+      </div>
+      <div>
+        <p class="kicker">Data and contract</p>
+        <ul><li>Your data stays in the EU</li><li>DPA signed with the order</li><li>Code and IP transfer on final payment</li></ul>
+      </div>
+    </div>
+
+    <section class="block">
+      <p class="kicker">Next steps</p>
+      <table>
+        <tr><th>Step</th><th>Who</th><th>When</th></tr>
+        <tr><td>30-min call: questions, pick an option</td><td>Dana + Sam</td><td>by 19 Dec</td></tr>
+        <tr><td>Order + DPA for e-signature</td><td>Sam</td><td>22 Dec</td></tr>
+        <tr><td>Product owner named, SAP access</td><td>Tidewell</td><td>by 5 Jan</td></tr>
+        <tr><td>Workshop with dispatch</td><td>both</td><td>7–8 Jan</td></tr>
+      </table>
+    </section>
+
+    <section class="block">
+      <p class="kicker">Who works with you</p>
+      <div class="team">
+        <div class="person"><div class="avatar">SK</div><div><strong>Sam Kowal</strong>, client partner<br><span class="muted">your contact from call to go-live</span></div></div>
+        <div class="person"><div class="avatar">AL</div><div><strong>Ada Lind</strong>, tech lead<br><span class="muted">10 years of SAP integrations</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer" style="margin-top:auto"><span>Northwind Studio for Tidewell Logistics</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>
