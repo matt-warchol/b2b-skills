@@ -1,45 +1,53 @@
 ---
 name: meeting-prep
-description: Prepare a one-page brief before a sales or client meeting - the company in three lines, dated news, likely priorities, what they use today, your angle, discovery questions, likely objections and the next step to ask for. Use on "prep me for my call with X", "brief before the meeting", "przygotuj mnie do spotkania".
+description: Prepare a one-page brief before a sales call or a client meeting - finds the meeting in your calendar and the history in your email if connected - with dated news, likely priorities, your angle, questions, likely objections, open promises and the one outcome to aim for. Use on "prep me for my call with X", "brief before the meeting", "przygotuj mnie do spotkania".
 ---
 
 # Meeting prep
 
 Ten minutes before a call, the user needs one page they can read on a phone. Not a research report.
 
-## What you need
+## Works with your apps (use them if connected; otherwise ask)
 
-1. **Who:** company website, and the person's role (and public LinkedIn URL if given).
-2. **Why:** the meeting goal (first call, demo, renewal, upsell, problem) and what you sell.
-3. Optional: notes from earlier contact, CRM history.
+- **Calendar:** find the meeting (next one with this company, or by name): time, attendees, agenda, links.
+- **Email:** the last threads with these people: open questions, promises, tone.
+- **Meeting notes app:** notes from the last meeting with them.
+- **CRM:** stage, value, history.
+- Web: their site and news from the last 6 months.
+Read only.
+
+## Two kinds of meeting
+
+- **New prospect:** company research, priorities, discovery questions, objections.
+- **Existing client:** use the meeting type: check-in, sponsor check-in, QBR, recovery after a problem, new stakeholder intro, renewal or rate talk. Always list **open promises from last time**: clients remember them. (For QBRs, renewals and at-risk clients, `key-account-review` goes deeper.)
 
 ## Steps
 
-1. Read their website (home, about, product/services, careers, news/press) and search for news from the last 6 months.
-2. Look up the person's public professional profile only if a link or name was given; use role, tenure and public posts about work. Nothing personal.
-3. Work out: their business model, size, likely priorities this year, tools or vendors they mention publicly, and where your offer fits (or does not).
-4. Write questions that make them talk about the problem, its cost and who decides.
+1. Get the meeting, attendees and history from the apps (or ask: who, when, goal).
+2. Read their website (home, about, services, careers, news) and search news from the last 6 months.
+3. Person: only role, tenure and public work posts, if a link or name was given. Nothing personal.
+4. Work out likely priorities, what they use today, where your offer fits (or doesn't).
 
-## Output (one page, this order)
+## Output (one screen, this order)
 
-**Meeting:** <company> · <person, role> · <goal> · <date if known>
-
-1. **Them in 3 lines:** what they do, for whom, size/stage.
-2. **What's new (dated, linked):** 2–4 items.
-3. **Likely priorities:** 3 bullets, each tied to evidence ("they're hiring 4 account managers → growing the client base").
-4. **Our angle:** 2 sentences, in their words. If the fit looks weak, say so.
-5. **Ask these (5 max):** open questions about the problem, the impact, the current way, who else is involved, timing.
-6. **They may say → you say:** 2–3 likely objections with a short answer.
-7. **Aim for this next step:** one concrete ask (e.g. "30-min session with their ops lead next week").
-8. **Don't:** 1–2 traps (e.g. "don't pitch the AI feature, they just cancelled an AI vendor").
+**Meeting:** company · person, role · type · date
+1. **The one outcome this meeting must produce.**
+2. **Them in 3 lines.**
+3. **What's new** (dated, linked): 2–4 items.
+4. **Likely priorities:** 3 bullets, each with its evidence.
+5. **Our angle:** 2 sentences in their words; say so if the fit is weak.
+6. **Open from last time** (existing clients): promises, complaints, decisions.
+7. **Ask these:** 3–5 questions, e.g. "What would make the next quarter a clear win for you?", "Who else sees our work, and what do they think?"
+8. **They may say → you say:** 2–3 objections with short answers.
+9. **Aim for this next step** · **Leave alone:** one topic not to raise, and why.
 
 ## Rules
 
-- Mark guesses as guesses ("likely", "probably").
-- Every news item has a date and link; no undated "recently".
-- No personal details (family, health, politics) even if public.
-- Keep it to one screen; cut before you add.
+- Mark guesses ("likely", "probably"). Every news item has a date and a link.
+- No personal details (family, health, politics), even if public.
+- One screen; cut before you add.
+- After the meeting: `call-follow-up` writes the recap and CRM note.
 
 ## Example prompt
 
-> Prep me for a first call tomorrow with the COO of <company> (<website>). We sell key account management software for agencies.
+> Prep me for my next meeting with Software Mansion (it's in my calendar). We sell key account management software for agencies.

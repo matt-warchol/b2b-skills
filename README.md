@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="B2B skills, for people who sell, not code. 21 small skills for sales, marketing and account management." width="100%">
+  <img src="assets/readme/hero.svg" alt="B2B skills, for people who sell, not code. 12 AI skills for sales, marketing and account management." width="100%">
 </p>
 
 <h1 align="center">B2B skills</h1>
 
-<p align="center"><b>21 small AI skills for people who sell, market and keep clients.<br>No code. Use them every week.</b></p>
+<p align="center"><b>12 AI skills for people who sell, market and keep clients.<br>They do the work, not just the writing. No code.</b></p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#the-21-skills">The 21 skills</a> ·
-  <a href="#see-one-run">See one run</a> ·
-  <a href="#rules-every-skill-follows">Rules</a> ·
+  <a href="#see-it-work">See it work</a> ·
+  <a href="#install-in-2-minutes">Install</a> ·
+  <a href="#the-12-skills">The 12 skills</a> ·
+  <a href="#chains">Chains</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="https://avo42.com/b2b-skills">Website</a>
 </p>
 
 <p align="center">
-  <img alt="Skills" src="https://img.shields.io/badge/skills-21-141413?style=flat-square">
+  <img alt="Skills" src="https://img.shields.io/badge/skills-12-141413?style=flat-square">
   <img alt="Agent Skills compatible" src="https://img.shields.io/badge/Agent%20Skills-compatible-2F855A?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-141413?style=flat-square">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-8A8882?style=flat-square">
@@ -25,119 +25,251 @@
 
 ---
 
-I grew a software agency from zero to 110 people and sold it. Most of the growth came from boring, repeatable work: following up properly, knowing which tenders to skip, keeping big clients happy, showing up where buyers look.
+## See it work
 
-AI is great at that work, if it knows *how* it should be done. These skills are that "how", written down. Each one does **one job** that a salesperson, marketer or account manager does every week, and does it well enough to hand to a client or a boss.
+<p align="center"><img src="assets/demos/hero-tender-to-bid.gif" alt="Demo: tender-finder finds 39 open tenders, tender-go-no-go decides GO WITH A PARTNER, proposal-creator makes a 2-page offer in the seller's brand" width="800"></p>
 
-**What you get**
-- **Finished work, not advice:** the email, the CRM note, the go/no-go verdict, the filled spreadsheet.
-- **Real sources:** every fact about a company, tender or competitor comes with a link and a date. No invented numbers.
-- **You stay in control:** nothing is sent, posted, submitted or saved without your OK.
-- **Plain words:** written for people who are great at their job and don't want to learn prompting.
-- **Tested:** every skill has a worked example from a real test run in its `examples/` folder.
+<p align="center"><sub>From tender to bid: find 39 open tenders → decide on the best one → a 2-page offer in your own brand. Real TED data, real test runs.</sub></p>
 
-## The 21 skills
+**Why not just ask Claude?** You can, and for one-off emails you should. These skills are for work a plain prompt gets wrong or can't do:
+- **They reach things a chat can't:** TED's tender API, the official notice XML, your calendar and meeting transcripts, your Excel files, your browser.
+- **They carry real know-how:** an account-management playbook from an agency grown to 110 people, 137 checked directories, 45 tested CPV codes, a 2-page offer format that wins.
+- **They produce finished files:** a branded PDF offer, a filled security questionnaire, a case study one-pager, a CRM note.
+- **They follow rules a prompt forgets:** sources and dates for every fact, nothing sent or saved without your OK.
 
-Each skill has its own page with a copy-paste prompt and a full example on **[avo42.com/b2b-skills](https://avo42.com/b2b-skills)**. 🌐 = can do the clicks for you in your browser (with Claude in Chrome), asking before each save.
-
-### Win public tenders (3)
-| Skill | What it does | Example |
-|---|---|---|
-| [`tender-finder`](skills/tender-finder/SKILL.md) | The 10 open public tenders that fit your company, with links and deadlines. | [Polish software house: 39 open notices, best 10](skills/tender-finder/examples/software-house-poland.md) |
-| [`tender-go-no-go`](skills/tender-go-no-go/SKILL.md) | Read one tender and decide in minutes: GO, GO WITH A PARTNER or NO-GO. | [County e-services tender: GO WITH A PARTNER](skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md) |
-| [`tender-buyer-questions`](skills/tender-buyer-questions/SKILL.md) | Clarification questions that remove risk and can lower the barriers. | [8 questions in the buyer's language](skills/tender-buyer-questions/examples/powiat-tarnogorski-e-services.md) |
-
-### Find and close deals (8)
-| Skill | What it does | Example |
-|---|---|---|
-| [`signal-finder`](skills/signal-finder/SKILL.md) | Which target companies have a fresh, dated reason to buy now, and what to say. | [6 software houses → 3 with a reason to talk](skills/signal-finder/examples/armiqo-polish-software-houses.md) |
-| [`meeting-prep`](skills/meeting-prep/SKILL.md) | One page before a call: news, priorities, your angle, questions, the next step. | [First call with a listed software house](skills/meeting-prep/examples/software-mansion-first-call.md) |
-| [`call-follow-up`](skills/call-follow-up/SKILL.md) | Messy call notes → follow-up email, CRM note, open questions. | [Discovery call](skills/call-follow-up/examples/discovery-call.md) |
-| [`reply-coach`](skills/reply-coach/SKILL.md) | A tricky email → what they want, the traps, three replies, which to send. | [Client wants 20% off the renewal](skills/reply-coach/examples/renewal-discount.md) |
-| [`proposal-creator`](skills/proposal-creator/SKILL.md) | Call notes → a 2-page proposal in your own brand (4 looks), three priced options, PDF. | [Pilot offer in Armiqo's brand](skills/proposal-creator/examples/armiqo-pilot.md) |
-| [`objection-replies`](skills/objection-replies/SKILL.md) | The real question behind an objection, answered for a call, email and chat. | ["We already use Salesforce"](skills/objection-replies/examples/already-use-salesforce.md) |
-| [`event-follow-up`](skills/event-follow-up/SKILL.md) | Badge scans and scribbles → hot/warm/later, personal emails, CRM import. | [8 contacts from a fair](skills/event-follow-up/examples/logistics-fair.md) |
-| [`pipeline-review`](skills/pipeline-review/SKILL.md) | Your CRM export → what to chase this week, what's at risk, an honest forecast. | [10 deals, €689k, gap to target](skills/pipeline-review/examples/weekly-review.md) |
-
-### Keep and grow clients (3)
-| Skill | What it does | Example |
-|---|---|---|
-| [`account-health-check`](skills/account-health-check/SKILL.md) | Green/amber/red on six areas with evidence, risks, growth chances, a 30-day plan. | [Sponsor left, renewal in March](skills/account-health-check/examples/agency-client-before-renewal.md) |
-| [`qbr-builder`](skills/qbr-builder/SKILL.md) | A quarterly review built on the client's goals: outline, invite, pre-read. | [Q4 review](skills/qbr-builder/examples/q4-qbr.md) |
-| [`security-questionnaire`](skills/security-questionnaire/SKILL.md) | Fill a client's security questionnaire from your documents, every answer sourced. | [15 questions, 4 routed to owners](skills/security-questionnaire/examples/fill-bank-questionnaire.md) |
-
-### Get found (5)
-| Skill | What it does | Example |
-|---|---|---|
-| [`linkedin-company-page`](skills/linkedin-company-page/SKILL.md) 🌐 | Rewrite your company page so buyers get it in five seconds, then set it up. | [RFPzen company page](skills/linkedin-company-page/examples/rfpzen-company-page.md) |
-| [`linkedin-profile-pro`](skills/linkedin-profile-pro/SKILL.md) 🌐 | A salesperson's profile that makes buyers accept, reply and trust. | [Account executive](skills/linkedin-profile-pro/examples/account-executive.md) |
-| [`directory-listing`](skills/directory-listing/SKILL.md) 🌐 | Get listed on the B2B directories worth it, with pricing, submitted with your OK. | [RFPzen listing pack](skills/directory-listing/examples/rfpzen-listing-pack.md) |
-| [`ai-visibility-check`](skills/ai-visibility-check/SKILL.md) | Does ChatGPT recommend you? Where you appear, why not, the five fixes. | [Early-stage product: invisible, and why](skills/ai-visibility-check/examples/armiqo.md) |
-| [`website-quick-check`](skills/website-quick-check/SKILL.md) | A 10-minute landing page check with traffic lights and rewritten copy. | [rfpzen.com homepage](skills/website-quick-check/examples/rfpzen-homepage.md) |
-
-### Know the market, show proof (2)
-| Skill | What it does | Example |
-|---|---|---|
-| [`competitor-analysis`](skills/competitor-analysis/SKILL.md) | Competitors on one screen: prices, gaps, threat, every fact sourced and dated. | [Quick mode: Armiqo vs DemandFarm](skills/competitor-analysis/examples/quick-armiqo-vs-demandfarm.md) |
-| [`case-study-from-call`](skills/case-study-from-call/SKILL.md) | A client interview → a case study in three lengths, plus the approval email. | [Carrier portal](skills/case-study-from-call/examples/carrier-portal.md) |
-
-## Install
+## Install in 2 minutes
 
 **Claude (web, desktop, mobile)**: no code.
-1. Download a skill ZIP from [`dist/`](dist/) (for example `dist/meeting-prep.zip`).
-2. In Claude, open **Customize → Skills**, click **+**, **Create skill → Upload a skill**, and pick the ZIP.
-3. Ask in plain words: *"Prep me for my call with Acme tomorrow."* Claude picks the skill by itself.
-
-Skills need code execution turned on (on individual plans: **Settings → Capabilities**). On Team and Enterprise plans an owner may need to enable skills first.
+1. Download a ZIP from [`dist/`](dist/), e.g. [`proposal-creator.zip`](dist/proposal-creator.zip).
+2. In Claude: **Customize → Skills → + → Create skill → Upload a skill**, pick the ZIP. (Skills need code execution on; on Team/Enterprise an owner may need to enable skills.)
+3. Ask in plain words: *"Write a proposal for Kestrel after today's call."* Claude picks the skill.
 
 **Claude Code**
 ```
 /plugin marketplace add matt-warchol/b2b-skills
 /plugin install b2b-skills@b2b-skills
 ```
+**Any agent with Agent Skills** (Codex, Cursor and others): `npx skills@latest add matt-warchol/b2b-skills`
 
-**Any agent that supports Agent Skills** (Claude Code, Codex, Cursor and others)
-```bash
-npx skills@latest add matt-warchol/b2b-skills
-```
+Connect your apps in Claude (calendar, email, meeting notes, CRM) and the skills that use them pull the data themselves. 🌐 skills need the Claude in Chrome extension to click for you; without it you get copy-paste text.
 
-**By hand:** copy any folder from [`skills/`](skills/) into your agent's skills folder (for Claude Code: `~/.claude/skills/`).
+## The 12 skills
 
-The 🌐 skills also work without a browser extension: you get copy-paste text in the order of the edit screen.
+### Win public tenders
+Find tenders that fit, decide fast, ask the buyer the right questions.
+<details>
+<summary><b><code>tender-finder</code></b>: The 10 open public tenders that fit your company, linked to the official notices.</summary>
+<br>
+<img src="assets/demos/tender-finder.gif" alt="Demo of Tender finder" width="720">
 
-## See one run
+| | |
+|---|---|
+| **Plain prompt** | Web search mostly finds old or closed tenders, and TED's pages come back empty to AI. |
+| **With the skill** | A tested route through TED's free search API, 45 checked CPV codes and phrases in 6 languages. Test: 39 open notices, best 10. |
+| **When** | Weekly, or when you want new pipeline from the public sector. |
+| **Try** | `Find public tenders for our company: we build custom web and mobile apps for public-sector clients, 60 people, Poland. Look in Poland and at the EU institutions.` |
 
-> **You:** Should we bid on this? *(link to a county e-services tender)* We're a 60-person software house, two e-services references, no geodesy work.
->
-> **tender-go-no-go:** **GO WITH A PARTNER (10/16)**: the e-services part is our work, but the buyer wants a reference in geodetic-register software that we don't have. Price is 60% of the score, the deadline is 4 January, and there's hardware in scope. Next: call a geodesy software vendor by 17 Dec, send questions by 21 Dec, decide on 22 Dec.
+[SKILL.md](skills/tender-finder/SKILL.md) · [Full example: Polish software house: 39 open notices, best 10](skills/tender-finder/examples/software-house-poland.md) · [Page](https://avo42.com/b2b-skills/tender-finder/) · [ZIP](dist/tender-finder.zip)
+</details>
+<details>
+<summary><b><code>tender-go-no-go</code></b>: Read one tender and decide in minutes: GO, GO WITH A PARTNER or NO-GO, plus the questions for the buyer.</summary>
+<br>
+<img src="assets/demos/tender-go-no-go.gif" alt="Demo of Tender go / no-go" width="720">
 
-Full output: [`skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md`](skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md)
+| | |
+|---|---|
+| **Plain prompt** | A summary of the notice page, which often loads empty, and a pep talk. |
+| **With the skill** | Reads the official notice XML: award weights, knock-out conditions, deadlines. Scores 8 factors and writes the buyer questions in the buyer's language. |
+| **When** | Before anyone spends days writing a bid. |
+| **Try** | `Should we bid on this? <link>. We're a 60-person software house, two e-services references, ISO 27001, no geodesy work.` |
+
+[SKILL.md](skills/tender-go-no-go/SKILL.md) · [Full example: County e-services tender: GO WITH A PARTNER (10/16)](skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md) · [Page](https://avo42.com/b2b-skills/tender-go-no-go/) · [ZIP](dist/tender-go-no-go.zip)
+</details>
+
+### Close deals
+From your calendar to a branded offer, without copy-paste.
+<details>
+<summary><b><code>meeting-prep</code></b>: One screen before a call: the outcome to aim for, news, priorities, questions, open promises.</summary>
+<br>
+<img src="assets/demos/meeting-prep.gif" alt="Demo of Meeting prep" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | You type who, when and why; you get a generic company summary. |
+| **With the skill** | Finds the meeting in your calendar, reads past emails and notes, lists open promises, and states the one outcome the meeting must produce. |
+| **When** | Ten minutes before any important call. · uses: Calendar, Email, Meeting notes, CRM |
+| **Try** | `Prep me for my next meeting with <company> (it's in my calendar). We sell <what>.` |
+
+[SKILL.md](skills/meeting-prep/SKILL.md) · [Full example: First call with a listed software house](skills/meeting-prep/examples/software-mansion-first-call.md) · [Page](https://avo42.com/b2b-skills/meeting-prep/) · [ZIP](dist/meeting-prep.zip)
+</details>
+<details>
+<summary><b><code>call-follow-up</code></b>: Your call transcript becomes the follow-up email draft, a CRM note and the open questions. Also after trade fairs.</summary>
+<br>
+<img src="assets/demos/call-follow-up.gif" alt="Demo of Call follow-up" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | You copy notes into a chat and get a polite email to paste somewhere. |
+| **With the skill** | Pulls the transcript from your notes app, quotes the client's own words, drafts the email in the thread, flags what you still don't know. |
+| **When** | Right after every sales or client call, or the day after a fair. · uses: Meeting notes, Calendar, Email, CRM |
+| **Try** | `Write the follow-up for today's call with <company> (it's in my notes app) and the CRM note.` |
+
+[SKILL.md](skills/call-follow-up/SKILL.md) · [Full example: Discovery call → email + CRM note](skills/call-follow-up/examples/discovery-call.md) · [Page](https://avo42.com/b2b-skills/call-follow-up/) · [ZIP](dist/call-follow-up.zip)
+</details>
+<details>
+<summary><b><code>proposal-creator</code></b>: Call notes become a 2-page proposal in your own brand, with three priced options, as a PDF.</summary>
+<br>
+<img src="assets/demos/proposal-creator.gif" alt="Demo of Proposal creator" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | A text offer in the chat that you then have to design. |
+| **With the skill** | A 2-page PDF in your colours, fonts and logo (read from your website), 4 looks, 3 options, checked to fit exactly 2 pages. Plus the send email and call prep. |
+| **When** | Within 48 hours of a good sales call. · uses: Meeting notes |
+| **Try** | `Write a proposal for <client> after today's call (notes below). Our site: <your website>. Prices: <price list or 'propose'>. Look: founder, clean, dark or corporate. Sender: <name>.` |
+
+[SKILL.md](skills/proposal-creator/SKILL.md) · [Full example: Pilot offer in Armiqo's brand (dark look)](skills/proposal-creator/examples/armiqo-pilot.md) · [Page](https://avo42.com/b2b-skills/proposal-creator/) · [ZIP](dist/proposal-creator.zip)
+</details>
+
+### Keep and grow clients
+An account director's playbook, and the paperwork big clients send.
+<details>
+<summary><b><code>key-account-review</code></b>: Health score, risk radar, renewal runway and QBR, from an account director's playbook.</summary>
+<br>
+<img src="assets/demos/key-account-review.gif" alt="Demo of Key account review" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | General advice: "stay close to your client, schedule a QBR". |
+| **With the skill** | Matt Warcholinski's playbook from growing an agency to 110 people (Armiqo Brain): 10-question score, risk signals with first-48-hour moves, a dated runway. Test: the same account went from "Amber" to "High". |
+| **When** | Monthly for key clients, 120 days before a renewal, two weeks before a QBR. · uses: Email, Calendar, Meeting notes, CRM |
+| **Try** | `Health check on our biggest client before the renewal in March. Here are the last meeting notes and the email thread with their new ops director.` |
+
+[SKILL.md](skills/key-account-review/SKILL.md) · [Full example: Sponsor left, vendor review, renewal in March](skills/key-account-review/examples/agency-client-before-renewal.md) · [Page](https://avo42.com/b2b-skills/key-account-review/) · [ZIP](dist/key-account-review.zip)
+</details>
+<details>
+<summary><b><code>security-questionnaire</code></b>: Fill a client's security questionnaire in the same Excel, every answer sourced, unknowns routed to owners.</summary>
+<br>
+<img src="assets/demos/security-questionnaire.gif" alt="Demo of Security questionnaire" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | Answers in a chat that you copy cell by cell, and a risky "yes" where you have no proof. |
+| **With the skill** | Writes into the same file with a source per answer, flags old evidence, routes open questions to IT, legal or HR, and refuses claims you can't back. |
+| **When** | When procurement sends the spreadsheet. |
+| **Try** | `Fill in this vendor security questionnaire. Use our last questionnaires and our security policy (attached). Anything unclear goes to our CTO.` |
+
+[SKILL.md](skills/security-questionnaire/SKILL.md) · [Full example: 15 questions: 10 answered, 4 routed to owners](skills/security-questionnaire/examples/fill-bank-questionnaire.md) · [Page](https://avo42.com/b2b-skills/security-questionnaire/) · [ZIP](dist/security-questionnaire.zip)
+</details>
+
+### Get found
+LinkedIn, directories, your website and AI search.
+<details>
+<summary><b><code>linkedin-optimizer</code></b> 🌐: Rewrite a company page or a salesperson's profile, then fill it in for you in the browser.</summary>
+<br>
+<img src="assets/demos/linkedin-optimizer.gif" alt="Demo of LinkedIn optimizer" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | Text you have to paste into LinkedIn field by field. |
+| **With the skill** | Audits the page, writes within LinkedIn's limits, then fills each field in your browser and asks before every save. |
+| **When** | Once, then every quarter, and before an outreach push. · uses: Browser |
+| **Try** | `Fix our LinkedIn company page: <linkedin url>, our site is <website>. We want more demo requests from operations managers.` |
+
+[SKILL.md](skills/linkedin-optimizer/SKILL.md) · [Full example: RFPzen company page: tagline, About, specialties, button](skills/linkedin-optimizer/examples/rfpzen-company-page.md) · [Page](https://avo42.com/b2b-skills/linkedin-optimizer/) · [ZIP](dist/linkedin-optimizer.zip)
+</details>
+<details>
+<summary><b><code>directory-listing</code></b> 🌐: Get listed on the B2B directories worth it, with your pricing, submitted in your browser with your OK.</summary>
+<br>
+<img src="assets/demos/directory-listing.gif" alt="Demo of Directory listing" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | A "top 50 directories" list from memory, half of them paid or nofollow. |
+| **With the skill** | 137 directories from real submission batches, with link type, badge gates and cost, one consistent listing pack, and a submission log. |
+| **When** | At launch, then when you change pricing. · uses: Browser |
+| **Try** | `List our product on the B2B directories that matter. Site: <url>, pricing: <url>.` |
+
+[SKILL.md](skills/directory-listing/SKILL.md) · [Full example: RFPzen: shortlist, listing pack, log](skills/directory-listing/examples/rfpzen-listing-pack.md) · [Page](https://avo42.com/b2b-skills/directory-listing/) · [ZIP](dist/directory-listing.zip)
+</details>
+<details>
+<summary><b><code>visibility-check</code></b>: Does your page convince a buyer, and does ChatGPT recommend you? Traffic lights and five fixes.</summary>
+<br>
+<img src="assets/demos/visibility-check.gif" alt="Demo of Visibility check" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | Generic SEO tips. |
+| **With the skill** | Quotes your page, checks robots.txt for AI crawlers, runs 10 buyer questions, and gives ready rewrites ranked by impact. |
+| **When** | Before a campaign, and monthly for AI search. |
+| **Try** | `Check our landing page <url> and whether ChatGPT recommends us. Competitors: <a>, <b>.` |
+
+[SKILL.md](skills/visibility-check/SKILL.md) · [Full example: Early-stage product: invisible to AI, and why](skills/visibility-check/examples/armiqo-ai-search.md) · [Page](https://avo42.com/b2b-skills/visibility-check/) · [ZIP](dist/visibility-check.zip)
+</details>
+
+### Know the market, show proof
+Competitors on one screen, case studies clients approve.
+<details>
+<summary><b><code>competitor-analysis</code></b>: Competitors on one screen: alive or not, prices, gaps, threat, every fact sourced and dated.</summary>
+<br>
+<img src="assets/demos/competitor-analysis.gif" alt="Demo of Competitor analysis" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | A list of names from memory, with prices that may be years old. |
+| **With the skill** | Checks each company is alive (2 dated signals), sources every price and feature, and builds a one-screen board with battle lines for sales. |
+| **When** | Quarterly, and before a pricing or positioning change. |
+| **Try** | `Full competitor analysis for us: <website>, we sell <what> to <whom> in <markets>. Known rivals: <a>, <b>.` |
+
+[SKILL.md](skills/competitor-analysis/SKILL.md) · [Full example: Quick mode: Armiqo vs DemandFarm](skills/competitor-analysis/examples/quick-armiqo-vs-demandfarm.md) · [Page](https://avo42.com/b2b-skills/competitor-analysis/) · [ZIP](dist/competitor-analysis.zip)
+</details>
+<details>
+<summary><b><code>case-study-from-call</code></b>: A client interview becomes a case study in three lengths, a branded one-page PDF and the approval email.</summary>
+<br>
+<img src="assets/demos/case-study-from-call.gif" alt="Demo of Case study from a call" width="720">
+
+| | |
+|---|---|
+| **Plain prompt** | A draft that sounds like marketing and invents numbers. |
+| **With the skill** | Interview questions first, the client's own numbers and quotes only, a branded one-pager and an approval checklist. |
+| **When** | After every project worth talking about. · uses: Meeting notes |
+| **Try** | `Here's the transcript of my call with <client>. Write the case study; they're OK being named.` |
+
+[SKILL.md](skills/case-study-from-call/SKILL.md) · [Full example: Carrier portal: 600 → under 100 emails a month](skills/case-study-from-call/examples/carrier-portal.md) · [Page](https://avo42.com/b2b-skills/case-study-from-call/) · [ZIP](dist/case-study-from-call.zip)
+</details>
+
+## Chains
+
+Skills hand over to each other, so one conversation can go from a lead to a sent offer:
+
+| Chain | Steps |
+|---|---|
+| **From tender to bid** | `tender-finder` → `tender-go-no-go` → `proposal-creator` |
+| **From call to offer** | `meeting-prep` → `call-follow-up` → `proposal-creator` |
+| **From happy client to new client** | `key-account-review` → `case-study-from-call` → `proposal-creator` |
 
 ## Rules every skill follows
 
 | Rule | Why |
 |---|---|
-| **No invented facts.** Every company fact, tender, price and quote has a source link and a date; gaps are marked `[add …]` or "unknown". | A wrong number in front of a client costs more than a blank. |
-| **You send, post and submit.** Skills draft; the 🌐 ones ask before every save. | Your name is on it. |
-| **Public sources only.** No scraping behind logins, no personal emails or phone numbers. | Respect for people and for GDPR. |
-| **Plain words.** Any jargon (CPV, lot, QBR) is explained the first time. | Built for busy people, not prompt engineers. |
-| **Honest about limits.** No win probabilities, no ranking promises, legal questions go to a lawyer. | Trust is the whole game in B2B. |
+| **No invented facts.** Every company fact, tender, price and quote has a source and a date; gaps say `[add …]` or "unknown". | A wrong number in front of a client costs more than a blank. |
+| **You send, post, submit and save.** Skills draft; browser skills ask before every save. | Your name is on it. |
+| **Public sources and your own apps only.** No scraping behind logins, no personal emails or phones. | Respect for people and GDPR. |
+| **Plain words.** Jargon is explained the first time. | Built for busy people, not prompt engineers. |
 
 ## FAQ
 
-**Do I need to know how to code?** No. Upload the ZIP in Claude and ask in plain words.
+**Do I need to code?** No. Upload a ZIP in Claude and ask in plain words.
 
-**Which AI does it work with?** Built and tested with Claude. The skills follow the open Agent Skills format, so other agents that support it can use them too.
+**Why only 12?** The first version had 21. Several were little more than a good prompt, so they were merged or dropped. What's left does something a chat can't do on its own.
 
-**Does it cost anything?** The skills are free (MIT). Your AI plan, and any paid data source you choose to connect, may cost money.
+**Will it send emails or post for me?** No. It drafts. Browser skills fill in fields and wait for your "save" each time.
 
-**Will it send emails or post on LinkedIn by itself?** No. Skills write drafts. The browser skills fill in fields and wait for your "save" each time.
+**Is my client data safe?** Skills run in your own AI account and read only what you connect or paste. They're told to keep client data inside the conversation.
 
-**Is my client data safe?** Skills run in your own AI account. They tell the agent to keep client data inside the conversation and not to paste it into other tools.
+**Where does the account-management playbook come from?** From [Armiqo Brain](https://github.com/matt-warchol/armiqo-brain) (MIT): how account management was run at a software agency that grew to 110 people. Connect the full Brain as an MCP server: `https://armiqo.com/mcp/`.
 
-**Why are tender skills here if you sell RFPzen?** Because finding and judging one tender by hand is useful on its own. If you want it daily across many portals with a profile that learns, that's what [RFPzen](https://rfpzen.com) does.
-
-**Can I change a skill?** Yes, please. Each one is a single `SKILL.md` file in plain English. Fork it, add your company's rules, keep the examples.
+**You sell RFPzen and Armiqo. Is this an ad?** Partly, and honestly so. The tender skills work on their own; RFPzen does it daily across many portals. The account skill works on its own; Armiqo turns it into a weekly routine in Slack and Teams.
 
 ## Related
 
@@ -145,11 +277,12 @@ Full output: [`skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md`
 |---|---|
 | [RFPzen](https://rfpzen.com) | Public tenders that fit your company, every day, with a plan to win. |
 | [Armiqo](https://armiqo.com) | Key account management for agencies, inside Slack and Teams. |
+| [Armiqo Brain](https://github.com/matt-warchol/armiqo-brain) | The account-management playbook as a free MCP server. |
 | [launch-check](https://github.com/matt-warchol/launch-check) | Website launch, SEO and conversion checks for coding agents. |
 
 ## Contributing
 
-Found a skill that gave a wrong or weak answer? Open an issue with the prompt and what went wrong. New skills are welcome if they do one weekly job for non-technical B2B people and come with a real example. Run `node scripts/validate.mjs` before a pull request and `python3 scripts/pack.py` to rebuild the ZIPs.
+Open an issue with the prompt and what went wrong. New skills are welcome if they do something a plain prompt can't, and come with a real example. Run `node scripts/validate.mjs` and `python3 scripts/pack.py` before a pull request.
 
 ## License
 

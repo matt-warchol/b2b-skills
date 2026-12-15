@@ -18,11 +18,11 @@ You help a salesperson who is not a tender expert find public tenders worth a lo
 ### 1. Build a search profile (show it in 5 lines, do not wait for approval)
 - **Sells:** 1 sentence.
 - **Search phrases:** 6–10, in English **and** in each country's language (e.g. "software development" / "Softwareentwicklung" / "wytworzenie oprogramowania"). Buyers write in their own language.
-- **CPV codes:** 3–6 likely codes (Common Procurement Vocabulary, the EU's category codes; e.g. 72200000 software programming, 72260000 software-related services, 79400000 consulting). Explain in one line that buyers tag tenders with these.
+- **CPV codes:** 3–9 likely codes (Common Procurement Vocabulary, the EU's category codes) from `references/cpv-by-industry.md`, which has tested presets and phrases in 6 languages. Explain in one line that buyers tag tenders with these.
 - **Exclude:** what the company does not do.
 
 ### 2. Search official sources
-Use the tools you have (browser, code, web fetch). Search in this order:
+Use the tools you have (browser, code, web fetch). Fastest route: `scripts/ted_search.py` (`--industry software --countries POL DEU`); if your environment can't reach the TED API, run it with `--print-js` and execute the snippet in a browser tab on ted.europa.eu. It filters out licence and hardware purchases and retries when TED rate-limits (HTTP 429). Search in this order:
 - **TED** (ted.europa.eu): EU-wide notices above the EU thresholds. **Best route: TED's free public search API** – no key needed for search. From code, or from a browser tab open on ted.europa.eu (run it as page JavaScript), POST to `https://api.ted.europa.eu/v3/notices/search` with JSON:
   ```json
   {"query": "(classification-cpv IN (72200000 72230000 72262000)) AND (notice-type IN (cn-standard)) AND (buyer-country IN (POL BEL LUX)) AND (deadline-receipt-tender-date-lot >= 20270105) AND (deadline-receipt-tender-date-lot <= 20270331)",
@@ -31,7 +31,7 @@ Use the tools you have (browser, code, web fetch). Search in this order:
   ```
   Country codes are 3 letters (POL, DEU, FRA…). EU institutions sit under BEL and LUX. Set an upper deadline (e.g. +3 months), or long-running purchasing systems (DPS, deadlines years away) flood the results. Notice link: `https://ted.europa.eu/en/notice/-/detail/<publication-number>`.
   Lessons from testing: TED's web pages load by script, so plain page fetching returns empty shells, and general web search mostly finds old or closed notices. Use the API or a real browser.
-- **The national portal** of each country. Examples: Poland – e-Zamówienia (ezamowienia.gov.pl); Germany – service.bund.de and the federal states' portals; UK – Find a Tender; France – BOAMP; Spain – Plataforma de Contratación del Sector Público; Italy – ANAC; Netherlands – TenderNed; Ireland – eTenders; Nordics – Doffin (NO), Hilma (FI), the Swedish and Danish national databases. If you are unsure which portal is official, say so and use TED.
+- **The national portal** of each country: see `references/portals.md`. If you are unsure which portal is official, say so and use TED.
 - If a source cannot be reached from your tools, say which and move on. Do not use paid aggregators behind a login.
 
 ### 3. Keep only real candidates
@@ -53,10 +53,12 @@ Start with one line: "Found N open tenders that fit; here are the best 10."
 
 - Value as published, with currency; "not stated" if missing. Say once under the table: values are the buyer's estimates or caps, not revenue.
 - Each title links to the **official notice**.
-- Then **Top 3 to open first** (one line each) and **Next step:** "Run tender-go-no-go on #1" or ask the buyer questions with tender-buyer-questions.
+- Then **Top 3 to open first** (one line each) and **Next step:** "Run tender-go-no-go on #1" (it also writes the buyer questions).
 - Then the 5-line search profile, so the user can rerun or adjust it.
 
 ## Rules
+
+- Next step in the chain: run `tender-go-no-go` on the best one (it also writes the buyer questions).
 
 - Never invent a tender, buyer, value or date. If you could not open the notice, do not list it.
 - No personal data of the buyer's contact people in the output (name the organisation, not the person).

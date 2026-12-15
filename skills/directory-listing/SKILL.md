@@ -17,6 +17,7 @@ Buyers and AI assistants both look at directories and review sites. A complete, 
 ## Steps
 
 ### 1. Pick the directories (table, before submitting anything)
+Start from `references/directories.csv`: 137 directories and profile sites with fit, link type (dofollow/nofollow), whether a badge is required to stay listed, cost and priority, from real submission batches (checked Nov 2026; sites change, so recheck each before submitting). Filter by `fit` (all / SaaS / AI / agencies …) and start with `business profile` and `start here` rows.
 For a service firm: Clutch, GoodFirms, DesignRush, Sortlist, Google Business Profile, local chambers/industry associations. For software: G2, Capterra/GetApp/Software Advice, TrustRadius, SaaSworthy, Product Hunt (launch day only), AlternativeTo, category-specific lists. Add 2–3 for the country and industry.
 For each, check up front and write in the table: free or paid · needs a badge or backlink to your site to stay free · link type (follow/nofollow) if visible · needs reviews to show · effort. **Skip** sites whose free plan requires a badge or only gives a nofollow link, unless the audience there is valuable; say why.
 

@@ -7,22 +7,22 @@
     {
       "id": "tenders",
       "title": "Win public tenders",
-      "blurb": "Find tenders that fit, decide fast, ask the right questions."
+      "blurb": "Find tenders that fit, decide fast, ask the buyer the right questions."
     },
     {
-      "id": "pipeline",
-      "title": "Find and close deals",
-      "blurb": "Reasons to reach out, sharper calls, better follow-ups."
+      "id": "deals",
+      "title": "Close deals",
+      "blurb": "From your calendar to a branded offer, without copy-paste."
     },
     {
       "id": "accounts",
       "title": "Keep and grow clients",
-      "blurb": "Spot risk early, run reviews that end in next steps."
+      "blurb": "An account director's playbook, and the paperwork big clients send."
     },
     {
       "id": "visibility",
       "title": "Get found",
-      "blurb": "LinkedIn, directories, AI search and your website."
+      "blurb": "LinkedIn, directories, your website and AI search."
     },
     {
       "id": "proof",
@@ -30,237 +30,468 @@
       "blurb": "Competitors on one screen, case studies clients approve."
     }
   ],
+  "chains": [
+    {
+      "title": "From tender to bid",
+      "steps": [
+        "tender-finder",
+        "tender-go-no-go",
+        "proposal-creator"
+      ]
+    },
+    {
+      "title": "From call to offer",
+      "steps": [
+        "meeting-prep",
+        "call-follow-up",
+        "proposal-creator"
+      ]
+    },
+    {
+      "title": "From happy client to new client",
+      "steps": [
+        "key-account-review",
+        "case-study-from-call",
+        "proposal-creator"
+      ]
+    }
+  ],
   "skills": [
     {
       "id": "tender-finder",
       "group": "tenders",
       "title": "Tender finder",
-      "oneLiner": "The 10 open public tenders that fit your company, with links and deadlines.",
+      "oneLiner": "The 10 open public tenders that fit your company, linked to the official notices.",
       "when": "Weekly, or when you want new pipeline from the public sector.",
       "browser": false,
+      "apps": [],
+      "without": "Web search mostly finds old or closed tenders, and TED's pages come back empty to AI.",
+      "with": "A tested route through TED's free search API, 45 checked CPV codes and phrases in 6 languages. Test: 39 open notices, best 10.",
+      "extras": [
+        "scripts/ted_search.py",
+        "references/cpv-by-industry.md",
+        "references/portals.md"
+      ],
       "example": "skills/tender-finder/examples/software-house-poland.md",
       "exampleTitle": "Polish software house: 39 open notices, best 10",
-      "prompt": "Find public tenders for our company: we build custom web and mobile apps for public-sector clients, 60 people, Poland. Look in Poland and EU-wide."
+      "prompt": "Find public tenders for our company: we build custom web and mobile apps for public-sector clients, 60 people, Poland. Look in Poland and at the EU institutions.",
+      "demo": {
+        "steps": [
+          "Search profile: 9 CPV codes, phrases in PL + EN",
+          "TED search API: 202 notices due by 31 Mar",
+          "Filters (licences, hardware, deadline ≥ 7 days): 39 left",
+          "Ranked by fit: 3 Bid, 7 Maybe"
+        ],
+        "rows": [
+          [
+            "Online safety application",
+            "European Commission · BE",
+            "€1.35M",
+            "1 Feb",
+            "Bid"
+          ],
+          [
+            "E-services for residents",
+            "Powiat Tarnogórski · PL",
+            "PLN 4.35M",
+            "4 Jan",
+            "Bid"
+          ],
+          [
+            "Digital repository + portal",
+            "Muzeum Getta Warsz. · PL",
+            "–",
+            "11 Jan",
+            "Bid"
+          ],
+          [
+            "Better Internet for Kids platform",
+            "European Commission · BE",
+            "€4.05M",
+            "13 Jan",
+            "Maybe"
+          ]
+        ]
+      }
     },
     {
       "id": "tender-go-no-go",
       "group": "tenders",
       "title": "Tender go / no-go",
-      "oneLiner": "Read one tender and decide in minutes: GO, GO WITH A PARTNER or NO-GO.",
+      "oneLiner": "Read one tender and decide in minutes: GO, GO WITH A PARTNER or NO-GO, plus the questions for the buyer.",
       "when": "Before anyone spends days writing a bid.",
       "browser": false,
+      "apps": [],
+      "without": "A summary of the notice page, which often loads empty, and a pep talk.",
+      "with": "Reads the official notice XML: award weights, knock-out conditions, deadlines. Scores 8 factors and writes the buyer questions in the buyer's language.",
+      "extras": [],
       "example": "skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md",
       "exampleTitle": "County e-services tender: GO WITH A PARTNER (10/16)",
-      "prompt": "Should we bid on this? <link>. We're a 40-person data consultancy in Poland, €4M revenue, ISO 27001."
-    },
-    {
-      "id": "tender-buyer-questions",
-      "group": "tenders",
-      "title": "Tender buyer questions",
-      "oneLiner": "Clarification questions for the buyer that remove risk and can lower barriers.",
-      "when": "After go/no-go, before the question deadline.",
-      "browser": false,
-      "example": "skills/tender-buyer-questions/examples/powiat-tarnogorski-e-services.md",
-      "exampleTitle": "8 questions, in the buyer's language",
-      "prompt": "Write the clarification questions for this tender: <link>. We'd like to bid with a partner and we only have 2 of the 3 references they want."
-    },
-    {
-      "id": "signal-finder",
-      "group": "pipeline",
-      "title": "Signal finder",
-      "oneLiner": "Which target companies have a fresh, dated reason to buy now, and what to say.",
-      "when": "Monday morning, before outreach.",
-      "browser": false,
-      "example": "skills/signal-finder/examples/armiqo-polish-software-houses.md",
-      "exampleTitle": "6 software houses → 3 with a reason to talk",
-      "prompt": "We sell a tool that helps account managers keep big clients. Which of these 15 agencies have a reason to talk now? <list>"
+      "prompt": "Should we bid on this? <link>. We're a 60-person software house, two e-services references, ISO 27001, no geodesy work.",
+      "demo": {
+        "steps": [
+          "Read the official notice XML",
+          "Scoring: price 60 · support guarantee 30 · hardware warranty 10",
+          "Knock-out: geodesy reference ❌ (a partner can fix it)",
+          "8 questions for the buyer, in Polish"
+        ],
+        "verdict": "GO WITH A PARTNER · 10/16",
+        "bullets": [
+          "Core work fits: e-services with map, payments, national login",
+          "Needs a geodesy software partner for one reference",
+          "Price is 60% of the score, deadline 4 Jan",
+          "Next: call 2 geodesy vendors by 17 Dec"
+        ]
+      }
     },
     {
       "id": "meeting-prep",
-      "group": "pipeline",
+      "group": "deals",
       "title": "Meeting prep",
-      "oneLiner": "One page before a call: news, priorities, your angle, questions, the next step.",
+      "oneLiner": "One screen before a call: the outcome to aim for, news, priorities, questions, open promises.",
       "when": "Ten minutes before any important call.",
       "browser": false,
+      "apps": [
+        "Calendar",
+        "Email",
+        "Meeting notes",
+        "CRM"
+      ],
+      "without": "You type who, when and why; you get a generic company summary.",
+      "with": "Finds the meeting in your calendar, reads past emails and notes, lists open promises, and states the one outcome the meeting must produce.",
+      "extras": [],
       "example": "skills/meeting-prep/examples/software-mansion-first-call.md",
       "exampleTitle": "First call with a listed software house",
-      "prompt": "Prep me for a first call tomorrow with the COO of <company> (<website>). We sell key account management software for agencies."
+      "prompt": "Prep me for my next meeting with <company> (it's in my calendar). We sell <what>.",
+      "demo": {
+        "steps": [
+          "Calendar and email: used when connected",
+          "Website: 400+ people, 14 years, big-name clients",
+          "Stock-exchange reports: 2 large contracts (Sep, Oct)",
+          "One screen, 5 questions"
+        ],
+        "verdict": "Aim for: a 45-min session mapping 3 key clients",
+        "bullets": [
+          "New: two large client contracts reported (Sep, Oct)",
+          "Likely priority: growing a few big accounts",
+          "Ask: who owns growth for your top clients?",
+          "Leave alone: their leadership change"
+        ]
+      }
     },
     {
       "id": "call-follow-up",
-      "group": "pipeline",
+      "group": "deals",
       "title": "Call follow-up",
-      "oneLiner": "Messy call notes → the follow-up email, a clean CRM note and open questions.",
-      "when": "Right after every sales or client call.",
+      "oneLiner": "Your call transcript becomes the follow-up email draft, a CRM note and the open questions. Also after trade fairs.",
+      "when": "Right after every sales or client call, or the day after a fair.",
       "browser": false,
+      "apps": [
+        "Meeting notes",
+        "Calendar",
+        "Email",
+        "CRM"
+      ],
+      "without": "You copy notes into a chat and get a polite email to paste somewhere.",
+      "with": "Pulls the transcript from your notes app, quotes the client's own words, drafts the email in the thread, flags what you still don't know.",
+      "extras": [],
       "example": "skills/call-follow-up/examples/discovery-call.md",
       "exampleTitle": "Discovery call → email + CRM note",
-      "prompt": "Here are my notes from the call with Acme's ops director. Write the follow-up email and the CRM note. <notes>"
-    },
-    {
-      "id": "reply-coach",
-      "group": "pipeline",
-      "title": "Reply coach",
-      "oneLiner": "A tricky email → what they really want, the traps, three replies and which to send.",
-      "when": "When an email has sat in your inbox for a day.",
-      "browser": false,
-      "example": "skills/reply-coach/examples/renewal-discount.md",
-      "exampleTitle": "Client wants 20% off the renewal",
-      "prompt": "Client wants 20% off the renewal or they'll look at alternatives. We can do 5% max. How do I reply? <email>"
+      "prompt": "Write the follow-up for today's call with <company> (it's in my notes app) and the CRM note.",
+      "demo": {
+        "steps": [
+          "Notes pasted (or pulled from your notes app)",
+          "Pains in their words: 3 quotes",
+          "Email draft with 3 dates to pick",
+          "CRM note + 5 open questions"
+        ],
+        "verdict": "Next steps: carrier portal workshop on 7, 8 or 9 January",
+        "bullets": [
+          "\"Held together with tape\", \"we bleed carriers\"",
+          "Decision: Jana owns it, CFO signs above 100k",
+          "Unknown: budget range, the other agency",
+          "Sends nothing without your OK"
+        ]
+      }
     },
     {
       "id": "proposal-creator",
-      "group": "pipeline",
+      "group": "deals",
       "title": "Proposal creator",
-      "oneLiner": "Call notes → a 2-page proposal in your own brand, with three priced options, as a PDF.",
+      "oneLiner": "Call notes become a 2-page proposal in your own brand, with three priced options, as a PDF.",
       "when": "Within 48 hours of a good sales call.",
       "browser": false,
+      "apps": [
+        "Meeting notes"
+      ],
+      "without": "A text offer in the chat that you then have to design.",
+      "with": "A 2-page PDF in your colours, fonts and logo (read from your website), 4 looks, 3 options, checked to fit exactly 2 pages. Plus the send email and call prep.",
+      "extras": [
+        "references/template.html",
+        "references/looks.png",
+        "references/playbook.md",
+        "references/emails.md"
+      ],
       "example": "skills/proposal-creator/examples/armiqo-pilot.md",
       "exampleTitle": "Pilot offer in Armiqo's brand (dark look)",
-      "prompt": "Write a proposal for <client> after today's call (notes below). Our site: <your website>. Prices: <price list or 'propose'>. Look: founder, clean, dark or corporate. Sender: <name>."
+      "prompt": "Write a proposal for <client> after today's call (notes below). Our site: <your website>. Prices: <price list or 'propose'>. Look: founder, clean, dark or corporate. Sender: <name>.",
+      "demo": {
+        "steps": [
+          "Brand from armiqo.com: #147348, Schibsted Grotesk, pill buttons",
+          "Look: dark",
+          "3 options: €390 · €690 · €1,490",
+          "PDF: 2 pages, both footers visible"
+        ],
+        "image": "skills/proposal-creator/examples/armiqo-pilot/offer-p1.png"
+      }
     },
     {
-      "id": "objection-replies",
-      "group": "pipeline",
-      "title": "Objection replies",
-      "oneLiner": "The real question behind an objection, with answers for a call, email and chat.",
-      "when": "Before a call where you know the pushback.",
-      "browser": false,
-      "example": "skills/objection-replies/examples/already-use-salesforce.md",
-      "exampleTitle": "\"We already use Salesforce for this\"",
-      "prompt": "After our demo the CFO said \"we already use Salesforce for this\". What do I say on Thursday's call?"
-    },
-    {
-      "id": "event-follow-up",
-      "group": "pipeline",
-      "title": "Event follow-up",
-      "oneLiner": "Badge scans and scribbles → hot/warm/later, personal emails and a CRM import.",
-      "when": "The day after a fair, conference or webinar.",
-      "browser": false,
-      "example": "skills/event-follow-up/examples/logistics-fair.md",
-      "exampleTitle": "8 contacts from a logistics fair",
-      "prompt": "Here's the scan export from our stand plus my notes. Sort them and write the follow-ups. <CSV>"
-    },
-    {
-      "id": "pipeline-review",
-      "group": "pipeline",
-      "title": "Pipeline review",
-      "oneLiner": "Your CRM export → what to chase this week, what's at risk, an honest forecast.",
-      "when": "Every Monday, 15 minutes.",
-      "browser": false,
-      "example": "skills/pipeline-review/examples/weekly-review.md",
-      "exampleTitle": "10 deals, €689k, gap to target",
-      "prompt": "Here's my CRM export of open deals. What should I focus on this week? Target this quarter is €400k. <file>"
-    },
-    {
-      "id": "account-health-check",
+      "id": "key-account-review",
       "group": "accounts",
-      "title": "Account health check",
-      "oneLiner": "Green/amber/red on six areas, with evidence, risks, growth chances and a 30-day plan.",
-      "when": "Monthly for key clients, and 6 months before renewal.",
+      "title": "Key account review",
+      "oneLiner": "Health score, risk radar, renewal runway and QBR, from an account director's playbook.",
+      "when": "Monthly for key clients, 120 days before a renewal, two weeks before a QBR.",
       "browser": false,
-      "example": "skills/account-health-check/examples/agency-client-before-renewal.md",
+      "apps": [
+        "Email",
+        "Calendar",
+        "Meeting notes",
+        "CRM"
+      ],
+      "without": "General advice: \"stay close to your client, schedule a QBR\".",
+      "with": "Matt Warcholinski's playbook from growing an agency to 110 people (Armiqo Brain): 10-question score, risk signals with first-48-hour moves, a dated runway. Test: the same account went from \"Amber\" to \"High\".",
+      "extras": [
+        "references/health-score.md",
+        "references/risk-radar.md",
+        "references/renewal-and-qbr.md"
+      ],
+      "example": "skills/key-account-review/examples/agency-client-before-renewal.md",
       "exampleTitle": "Sponsor left, vendor review, renewal in March",
-      "prompt": "Health check on our biggest client before the renewal in March. Here are the last meeting notes and the email thread."
-    },
-    {
-      "id": "qbr-builder",
-      "group": "accounts",
-      "title": "QBR builder",
-      "oneLiner": "A quarterly review built on the client's goals: outline, invite and pre-read.",
-      "when": "Two weeks before each QBR.",
-      "browser": false,
-      "example": "skills/qbr-builder/examples/q4-qbr.md",
-      "exampleTitle": "Q4 review: onboarding 14 → 6 days",
-      "prompt": "Build the Q4 QBR for <client>. Goals were faster onboarding and fewer tickets. Data attached."
+      "prompt": "Health check on our biggest client before the renewal in March. Here are the last meeting notes and the email thread with their new ops director.",
+      "demo": {
+        "steps": [
+          "Health score: 9/20 (At risk)",
+          "Risk radar: 11 points (High)",
+          "Renewal in 106 days",
+          "Next 48 hours + 30-day plan"
+        ],
+        "verdict": "Helix Energy · 9/20 · Risk HIGH · renewal in 106 days",
+        "bullets": [
+          "Sponsor left in Nov, new CDO not met",
+          "Procurement reviewing all vendor contracts",
+          "Fix the 34-day-old bug today (needs no reply)",
+          "Tell the head of accounts today"
+        ]
+      }
     },
     {
       "id": "security-questionnaire",
       "group": "accounts",
       "title": "Security questionnaire",
-      "oneLiner": "Fill a client's security questionnaire from your own documents, every answer sourced.",
+      "oneLiner": "Fill a client's security questionnaire in the same Excel, every answer sourced, unknowns routed to owners.",
       "when": "When procurement sends the spreadsheet.",
       "browser": false,
+      "apps": [],
+      "without": "Answers in a chat that you copy cell by cell, and a risky \"yes\" where you have no proof.",
+      "with": "Writes into the same file with a source per answer, flags old evidence, routes open questions to IT, legal or HR, and refuses claims you can't back.",
+      "extras": [],
       "example": "skills/security-questionnaire/examples/fill-bank-questionnaire.md",
       "exampleTitle": "15 questions: 10 answered, 4 routed to owners",
-      "prompt": "Fill in this vendor security questionnaire. Use our last questionnaires and our security policy (attached)."
+      "prompt": "Fill in this vendor security questionnaire. Use our last questionnaires and our security policy (attached). Anything unclear goes to our CTO.",
+      "demo": {
+        "steps": [
+          "Read 15 questions, 5 source documents",
+          "Wrote answers into the same workbook",
+          "Flagged 1 answer older than 12 months",
+          "Messages for CTO, legal and HR"
+        ],
+        "verdict": "10 answered · 1 to review · 4 for owners",
+        "bullets": [
+          "SOC 2: answered \"No\", points to ISO 27001",
+          "Breach notice 24h vs our DPA 48h → legal",
+          "DR test last on record Nov 2024 → CTO",
+          "Answer library saved for next time"
+        ]
+      }
     },
     {
-      "id": "linkedin-company-page",
+      "id": "linkedin-optimizer",
       "group": "visibility",
-      "title": "LinkedIn company page",
-      "oneLiner": "Rewrite your company page so buyers get it in five seconds, then set it up for you.",
-      "when": "Once, then every quarter.",
+      "title": "LinkedIn optimizer",
+      "oneLiner": "Rewrite a company page or a salesperson's profile, then fill it in for you in the browser.",
+      "when": "Once, then every quarter, and before an outreach push.",
       "browser": true,
-      "example": "skills/linkedin-company-page/examples/rfpzen-company-page.md",
-      "exampleTitle": "RFPzen: tagline, About, specialties, button",
-      "prompt": "Fix our LinkedIn company page: <linkedin url>, our site is <website>. We want more demo requests from operations managers."
-    },
-    {
-      "id": "linkedin-profile-pro",
-      "group": "visibility",
-      "title": "LinkedIn profile pro",
-      "oneLiner": "A salesperson's profile that makes buyers accept, reply and trust, applied for you.",
-      "when": "Before an outreach push, and when you change role.",
-      "browser": true,
-      "example": "skills/linkedin-profile-pro/examples/account-executive.md",
-      "exampleTitle": "Account executive selling to software houses",
-      "prompt": "Optimise my LinkedIn for selling to CFOs: <profile url>. I'm an account executive at <company>."
+      "apps": [
+        "Browser"
+      ],
+      "without": "Text you have to paste into LinkedIn field by field.",
+      "with": "Audits the page, writes within LinkedIn's limits, then fills each field in your browser and asks before every save.",
+      "extras": [],
+      "example": "skills/linkedin-optimizer/examples/rfpzen-company-page.md",
+      "exampleTitle": "RFPzen company page: tagline, About, specialties, button",
+      "prompt": "Fix our LinkedIn company page: <linkedin url>, our site is <website>. We want more demo requests from operations managers.",
+      "demo": {
+        "steps": [
+          "Audit of the page vs the website",
+          "Tagline: 3 options, max 120 characters",
+          "About: 830 of 2,000 characters",
+          "Then: fills each field in your browser after your OK"
+        ],
+        "verdict": "Public tenders that fit your IT company, with a plan to win them.",
+        "bullets": [
+          "Specialties: 15 buyer terms",
+          "Button: Sign up, with UTM tags",
+          "3 first posts drafted",
+          "Nothing posted without you"
+        ]
+      }
     },
     {
       "id": "directory-listing",
       "group": "visibility",
       "title": "Directory listing",
-      "oneLiner": "Get listed on the B2B directories worth it, with pricing, submitted with your OK.",
+      "oneLiner": "Get listed on the B2B directories worth it, with your pricing, submitted in your browser with your OK.",
       "when": "At launch, then when you change pricing.",
       "browser": true,
+      "apps": [
+        "Browser"
+      ],
+      "without": "A \"top 50 directories\" list from memory, half of them paid or nofollow.",
+      "with": "137 directories from real submission batches, with link type, badge gates and cost, one consistent listing pack, and a submission log.",
+      "extras": [
+        "references/directories.csv"
+      ],
       "example": "skills/directory-listing/examples/rfpzen-listing-pack.md",
       "exampleTitle": "RFPzen: shortlist, listing pack, log",
-      "prompt": "List our product on the B2B directories that matter. Site: <url>, pricing: <url>."
+      "prompt": "List our product on the B2B directories that matter. Site: <url>, pricing: <url>.",
+      "demo": {
+        "steps": [
+          "137 directories → 14 profiles + 36 start-here",
+          "Skipped: badge required or nofollow only",
+          "Listing pack with pricing",
+          "Browser: submit one by one, log CSV"
+        ],
+        "rows": [
+          [
+            "G2",
+            "profile",
+            "free",
+            "no badge",
+            "Submit"
+          ],
+          [
+            "Capterra / GetApp",
+            "profile",
+            "free",
+            "no badge",
+            "Submit"
+          ],
+          [
+            "SaaSworthy",
+            "directory",
+            "free",
+            "no badge",
+            "Submit"
+          ],
+          [
+            "Huzzler",
+            "launch",
+            "free",
+            "badge",
+            "Skip"
+          ]
+        ]
+      }
     },
     {
-      "id": "ai-visibility-check",
+      "id": "visibility-check",
       "group": "visibility",
-      "title": "AI visibility check",
-      "oneLiner": "Does ChatGPT recommend you? Where you appear, why not, and the five fixes.",
-      "when": "Monthly, with the same 10 questions.",
+      "title": "Visibility check",
+      "oneLiner": "Does your page convince a buyer, and does ChatGPT recommend you? Traffic lights and five fixes.",
+      "when": "Before a campaign, and monthly for AI search.",
       "browser": false,
-      "example": "skills/ai-visibility-check/examples/armiqo.md",
-      "exampleTitle": "Early-stage product: invisible, and why",
-      "prompt": "Does ChatGPT recommend us? We're <company> (<url>). Competitors: <a>, <b>."
-    },
-    {
-      "id": "website-quick-check",
-      "group": "visibility",
-      "title": "Website quick check",
-      "oneLiner": "A 10-minute check of a landing page, with traffic lights and rewritten copy.",
-      "when": "Before a campaign, or when a page doesn't convert.",
-      "browser": false,
-      "example": "skills/website-quick-check/examples/rfpzen-homepage.md",
-      "exampleTitle": "rfpzen.com homepage: 5 fixes",
-      "prompt": "Check our landing page <url>. It's for HR directors and we want demo bookings."
+      "apps": [],
+      "without": "Generic SEO tips.",
+      "with": "Quotes your page, checks robots.txt for AI crawlers, runs 10 buyer questions, and gives ready rewrites ranked by impact.",
+      "extras": [],
+      "example": "skills/visibility-check/examples/armiqo-ai-search.md",
+      "exampleTitle": "Early-stage product: invisible to AI, and why",
+      "prompt": "Check our landing page <url> and whether ChatGPT recommends us. Competitors: <a>, <b>.",
+      "demo": {
+        "steps": [
+          "Page: message ✅, proof ⚠️, pricing ⚠️",
+          "robots.txt: AI crawlers allowed ✅",
+          "10 buyer questions: mentioned in 0",
+          "5 fixes ranked by impact"
+        ],
+        "verdict": "AI search: invisible: nothing off-site mentions you",
+        "bullets": [
+          "Get on the lists AI already reads",
+          "Publish a pricing page",
+          "Two honest comparison pages",
+          "Re-ask the same 10 questions monthly"
+        ]
+      }
     },
     {
       "id": "competitor-analysis",
       "group": "proof",
       "title": "Competitor analysis",
-      "oneLiner": "Competitors on one screen: prices, gaps, threat, every fact sourced and dated.",
+      "oneLiner": "Competitors on one screen: alive or not, prices, gaps, threat, every fact sourced and dated.",
       "when": "Quarterly, and before a pricing or positioning change.",
       "browser": false,
+      "apps": [],
+      "without": "A list of names from memory, with prices that may be years old.",
+      "with": "Checks each company is alive (2 dated signals), sources every price and feature, and builds a one-screen board with battle lines for sales.",
+      "extras": [
+        "references/board-template.html"
+      ],
       "example": "skills/competitor-analysis/examples/quick-armiqo-vs-demandfarm.md",
       "exampleTitle": "Quick mode: Armiqo vs DemandFarm",
-      "prompt": "Full competitor analysis for us: <website>, we sell <what> to <whom> in <markets>. Known rivals: <a>, <b>."
+      "prompt": "Full competitor analysis for us: <website>, we sell <what> to <whom> in <markets>. Known rivals: <a>, <b>.",
+      "demo": {
+        "steps": [
+          "DemandFarm: pricing page + G2 (checked today)",
+          "Prices: \"reach out\" on every tier",
+          "+3 / −5 features vs us",
+          "Battle lines for sales"
+        ],
+        "verdict": "Threat: low–medium · different buyer size",
+        "bullets": [
+          "We win: agencies 20–200 people, Slack-first teams",
+          "We lose: org charts, reviews, security pack",
+          "\"We looked at DemandFarm\" → show the Slack routine",
+          "Refresh monthly"
+        ]
+      }
     },
     {
       "id": "case-study-from-call",
       "group": "proof",
       "title": "Case study from a call",
-      "oneLiner": "A client interview → a case study in three lengths, plus the approval email.",
+      "oneLiner": "A client interview becomes a case study in three lengths, a branded one-page PDF and the approval email.",
       "when": "After every project worth talking about.",
       "browser": false,
+      "apps": [
+        "Meeting notes"
+      ],
+      "without": "A draft that sounds like marketing and invents numbers.",
+      "with": "Interview questions first, the client's own numbers and quotes only, a branded one-pager and an approval checklist.",
+      "extras": [
+        "references/case-study-template.html"
+      ],
       "example": "skills/case-study-from-call/examples/carrier-portal.md",
       "exampleTitle": "Carrier portal: 600 → under 100 emails a month",
-      "prompt": "Here's the transcript of my call with <client>. Write the case study; they're OK being named."
+      "prompt": "Here's the transcript of my call with <client>. Write the case study; they're OK being named.",
+      "demo": {
+        "steps": [
+          "Transcript: 3 quotes, 2 numbers",
+          "Headline: the result first",
+          "3 lengths + branded one-pager",
+          "Approval email + 5 claims to confirm"
+        ],
+        "image": "skills/case-study-from-call/examples/case-study-template-sample.png"
+      }
     }
   ]
 }

@@ -31,13 +31,15 @@ Case studies sell better than anything you write about yourself, but they rarely
 ## Output
 
 1. **Headline options (3)**, result first: "How <client> cut onboarding from 14 to 6 days".
-2. **One-pager** (350–600 words) with the structure above.
+2. **One-pager** (350–600 words) with the structure above, and a **designed one-page PDF** from `references/case-study-template.html` in the seller's brand (take colours, fonts and logo from the seller's website the same way `proposal-creator` does; print with Chrome to PDF; the footer must stay visible).
 3. **Short version** (one paragraph, for proposals and sales emails).
 4. **LinkedIn post** (under 1,300 characters), from the company or the salesperson.
 5. **Approval email** to the client: what we'd like to publish, the claims to confirm, how they can change anything, a date.
 6. **Claims to confirm** checklist.
 
 ## Rules
+
+- The approved case study is the best proof in your next offer: link it from `proposal-creator`.
 
 - Numbers and quotes only from the client or the transcript. Never round up or invent.
 - Light edits to quotes for grammar are fine; meaning must not change, and the client approves.

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  case-study-from-call template: one A4 page, in the SELLER's brand.
+  1. Set the BRAND block from the seller's website (same method as proposal-creator: main colour,
+     light tint, dark tone, ink, fonts, radius). 2. Seller logo in .seller-logo; client logo or wordmark in .client.
+  3. Replace every fictional line (Northwind Studio / Tidewell Logistics). Numbers and quotes only from the client.
+  4. Footer must stay visible; if it disappears, cut words. Print: Chrome → Save as PDF, margins none.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study – Tidewell Logistics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* ---------- BRAND (from the seller's website) ---------- */
+  :root {
+    --brand: #2453d6; --brand-soft: #eaf0fd; --brand-dark: #0d1530; --ink: #16171a;
+    --head-font: "Inter", Arial, sans-serif; --body-font: "Inter", Arial, sans-serif; --radius: 12px;
+  }
+  :root { --muted: #5f6168; --line: #e4e4e7; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d4d4d8; font: 10pt/1.5 var(--body-font); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+  .head { background: var(--brand-dark); color: #fff; padding: 14mm 18mm 10mm; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; opacity: .85; margin-bottom: 10mm; }
+  .seller-logo { height: 6mm; display: block; filter: brightness(0) invert(1); }
+  .seller-logo svg, .seller-logo img { height: 100%; width: auto; display: block; }
+  .kicker { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--brand) 45%, white); margin: 0 0 2mm; }
+  h1 { font: 700 26pt/1.08 var(--head-font); letter-spacing: -.03em; margin: 0; }
+  .sub { color: rgba(255,255,255,.75); font-size: 11pt; margin: 3mm 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: -6mm 18mm 7mm; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 4mm; }
+  .stat b { display: block; font: 700 20pt/1.1 var(--head-font); color: var(--brand); letter-spacing: -.02em; }
+  .stat span { font-size: 8pt; color: var(--muted); }
+  .body { padding: 0 18mm; display: grid; grid-template-columns: 1fr 1.35fr; gap: 9mm; }
+  h2 { font: 600 7.5pt/1 var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 0 0 2mm; }
+  .block { margin-bottom: 6mm; } p { margin: 0 0 2mm; } ol { margin: 0; padding-left: 5mm; } li { margin-bottom: 1.5mm; }
+  .snap { background: var(--brand-soft); border-radius: var(--radius); padding: 4mm; font-size: 9pt; }
+  .snap dt { color: var(--muted); font-size: 7.5pt; margin-top: 1.8mm; } .snap dd { margin: 0; font-weight: 600; }
+  blockquote { margin: 0 0 6mm; padding: 5mm 6mm; border-left: 3px solid var(--brand); background: #fafafa; font: 500 12pt/1.4 var(--head-font); }
+  blockquote cite { display: block; margin-top: 2mm; font: 400 8.5pt var(--body-font); color: var(--muted); font-style: normal; }
+  .cta { margin: auto 18mm 0; background: var(--brand); color: #fff; border-radius: var(--radius); padding: 4.5mm 5.5mm; display: flex; justify-content: space-between; align-items: center; }
+  .cta a { color: #fff; font-weight: 600; text-decoration: none; }
+  .foot { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); padding: 5mm 18mm 8mm; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="head">
+    <div class="top"><span class="seller-logo"><svg viewBox="0 0 120 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#000"/><text x="32" y="18" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#000">Northwind</text></svg></span><span>Case study · Logistics · 2026</span></div>
+    <p class="kicker">Tidewell Logistics · carrier portal</p>
+    <h1>How Tidewell cut carrier status emails from 600 to under 100 a month</h1>
+    <p class="sub">A carrier portal connected to SAP, live in 14 weeks.</p>
+  </div>
+
+  <div class="stats" style="margin-top:7mm">
+    <div class="stat"><b>600 → &lt;100</b><span>status emails a month</span></div>
+    <div class="stat"><b>2 of 3</b><span>people moved to carrier onboarding</span></div>
+    <div class="stat"><b>14 weeks</b><span>from workshop to all carriers live</span></div>
+  </div>
+
+  <div class="body">
+    <div>
+      <dl class="snap block">
+        <dt>Client</dt><dd>Tidewell Logistics, freight forwarder</dd>
+        <dt>Project</dt><dd>Carrier portal + SAP integration</dd>
+        <dt>Team</dt><dd>3 people, 14 weeks</dd>
+        <dt>Live since</dt><dd>June 2026</dd>
+      </dl>
+      <div class="block"><h2>The challenge</h2><p>Three people answered carriers asking "where's my payment?" all day. The old portal was "held together with tape". An earlier SaaS tool was too rigid.</p></div>
+      <div class="block"><h2>Why us</h2><p>We started with a two-day workshop with dispatchers, not a demo.</p></div>
+    </div>
+    <div>
+      <div class="block"><h2>What we did</h2><ol><li>Mapped the payment flow with dispatch and finance.</li><li>Connected the portal to SAP: status updates the moment finance approves.</li><li>[add: how it was rolled out to carriers]</li></ol></div>
+      <blockquote>"The new portal shows payment status the moment finance approves."<cite>Jana, Head of Operations, Tidewell Logistics</cite></blockquote>
+      <div class="block"><h2>Results</h2><p>Status emails fell from about 600 to under 100 a month. Two of the three people now onboard new carriers. Carriers started recommending Tidewell to other carriers.</p></div>
+    </div>
+  </div>
+
+  <div class="cta"><span><b>Similar problem?</b> 30 minutes, no slides.</span><a href="#">Book a call →</a></div>
+  <div class="foot"><span>Northwind Studio · case study approved by Tidewell Logistics on [date]</span><span>northwind.example</span></div>
+</section>
+</body>
+</html>

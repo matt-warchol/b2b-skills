@@ -60,6 +60,31 @@
 **Next 3 steps**
 1. **By 17 Dec:** call 1–2 geodetic software vendors about a joint bid or subcontract (they bring the geodesy reference).
 2. **By 18 Dec:** download the SWZ, check penalties, the question deadline and whether our e-services reference qualifies.
-3. **By 21 Dec:** send questions to the buyer (see `tender-buyer-questions`), then decide GO/NO-GO on 22 Dec.
+3. **By 21 Dec:** send questions to the buyer (below), then decide GO/NO-GO on 22 Dec.
 
 **Questions for the buyer:** whether e-services and geodesy references may come from different consortium members; whether "5 e-services" can be counted across two contracts; what the hardware scope is.
+
+### Questions for the buyer (step 5)
+
+**Channel:** messages on platformazakupowa.pl/pn/tarnogorski (the platform named in the notice).
+**Deadline for questions:** check the SWZ. Under Polish law the buyer must usually answer questions received at least 14 days before the bid deadline (4 Jan 2027), so send by **21 Dec 2026**.
+**Language:** Polish.
+
+1. [Warunki udziału, zdolność techniczna, pkt a) i–ii] Czy Zamawiający dopuszcza wykazanie doświadczenia określonego w pkt i. oraz pkt ii. przez różnych członków konsorcjum, przy czym każdy z warunków spełni w całości jeden z członków?
+   → **Open:** lets us split the references with the geodesy partner.
+2. [pkt a) ii] Czy Zamawiający uzna za spełnienie warunku wykonanie co najmniej 5 e-usług publicznych na 4 lub 5 poziomie dojrzałości w ramach nie więcej niż dwóch zamówień, o łącznej wartości nie mniejszej niż 1 700 000 zł brutto?
+   → **Open:** our single e-services project is under PLN 1.7M.
+3. [pkt a) ii] Czy przez „integrację z usługą płatności” Zamawiający rozumie integrację z dowolnym operatorem płatności elektronicznych, czy wyłącznie z określonym rozwiązaniem? Jeśli z określonym, prosimy o wskazanie którym.
+   → **Clarify:** avoid a hidden product requirement.
+4. [Przedmiot zamówienia, sprzęt] Prosimy o potwierdzenie pełnej listy sprzętu informatycznego objętego zamówieniem (rodzaj, ilość, minimalne parametry) oraz wymaganego miejsca dostawy.
+   → **Clarify:** hardware drives price and risk.
+5. [Przedmiot zamówienia, system geodezyjny] Prosimy o wskazanie nazwy, wersji i producenta obecnie używanego systemu do prowadzenia zasobu geodezyjnego oraz potwierdzenie, czy Zamawiający posiada prawa (licencje, kody źródłowe, dokumentację) umożliwiające jego rozbudowę przez innego wykonawcę.
+   → **Open:** shows whether only the current vendor can realistically do it.
+6. [Kryteria oceny, GWS] Prosimy o doprecyzowanie, jaki zakres usług obejmuje „gwarancja wsparcia użytkowników” (godziny, kanały, czasy reakcji) oraz jaki jest maksymalny punktowany okres.
+   → **Clarify:** 30% of the score depends on it.
+7. [Termin realizacji] Czy Zamawiający przewiduje możliwość wydłużenia terminu realizacji w przypadku opóźnień po stronie podmiotów zewnętrznych (np. węzeł krajowy, dostawca systemu dziedzinowego)?
+   → **Clarify:** limits penalty risk.
+8. [Termin składania ofert] Z uwagi na okres świąteczny oraz zakres zamówienia, czy Zamawiający rozważy przedłużenie terminu składania ofert o 14 dni?
+   → **Open:** more time to form the partnership.
+
+Send through the platform before **21 Dec 2026**. Answers are published to all bidders.

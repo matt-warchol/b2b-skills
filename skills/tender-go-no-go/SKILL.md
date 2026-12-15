@@ -1,6 +1,6 @@
 ---
 name: tender-go-no-go
-description: Read one public tender or RFP and decide in minutes whether to bid - GO, GO WITH A PARTNER or NO-GO - with the knock-out checks, effort estimate and next steps. Use on "should we bid on this", "go/no-go", "is this tender for us", "czy startujemy w tym przetargu".
+description: Read one public tender or RFP and decide in minutes whether to bid - GO, GO WITH A PARTNER or NO-GO - with knock-out checks, an effort estimate, next steps with dates, and the clarification questions for the buyer, ready for the official Q&A channel. Use on "should we bid on this", "go/no-go", "questions to the buyer", "czy startujemy w tym przetargu", "pytania do zamawiającego".
 ---
 
 # Tender go / no-go
@@ -37,6 +37,12 @@ List each must-have with ✅ we meet it / ❌ we do not / ❓ unknown. One ❌ t
 - **NO-GO:** an unfixable ❌, or score ≤ 9.
 Explain the verdict in plain words. A borderline score is a human decision: say so.
 
+### 5. Questions for the buyer
+Find the **question deadline** and the **official channel** (platform messages, the email in the documents). Write 5–10 questions, in the buyer's language, each pointing to a section and asking one thing:
+- **Clarify:** volumes, users, integrations, migration, who provides hardware or licences, support hours, scoring details.
+- **Open** (may lower a barrier for everyone, which is allowed): consortium or subcontracting, "or equivalent" certificates, older or combined references, key-staff experience, on-site presence, a longer deadline.
+Neutral wording, under 60 words each, never reveal your solution or price. Under each, one line in the user's language: why we ask.
+
 ## Output
 
 1. **Verdict line:** "GO WITH A PARTNER (11/16) – fits our data work, but we lack the required €5M turnover."
@@ -44,7 +50,7 @@ Explain the verdict in plain words. A borderline score is a human decision: say 
 3. Facts table, knock-out table, score table.
 4. **Effort:** rough person-days to write the bid (small 3–5, medium 8–15, large 20+), and who needs to help (sales, delivery lead, legal, finance).
 5. **Next 3 steps with dates** counted back from the deadlines (e.g. "send questions by 12 Jan, the question deadline is 15 Jan").
-6. **Questions for the buyer** (max 5), or suggest tender-buyer-questions.
+6. **Questions for the buyer** (step 5 below), ready to paste.
 
 ## Rules
 
@@ -52,6 +58,8 @@ Explain the verdict in plain words. A borderline score is a human decision: say 
 - No win-probability percentages. Give reasons, not odds.
 - Contact with the buyer during an open tender only through the official channel named in the documents.
 - This is not legal advice; flag clauses for a lawyer when liability or IP terms are unusual.
+
+- Next step in the chain: for a private RFP or a company tender, write the offer with `proposal-creator`; public tenders need the formal bid documents from the buyer.
 
 ## Example prompt
 
