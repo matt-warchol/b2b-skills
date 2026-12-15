@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor board</title>
+<!--
+  Starting layout for the competitor-analysis skill.
+  Replace the DATA object below with your findings. Everything renders from it.
+  Every competitor needs links + checked dates. Estimates carry "est." in the text.
+-->
+<style>
+:root{--bg:#FBFAF7;--ink:#141413;--mut:#6B6A65;--line:rgba(20,20,19,.12);--green:#2F855A;--amber:#B7791F;--red:#C53030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:18px;margin:40px 0 12px}
+.mut{color:var(--mut)}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px;border-top:1px solid var(--ink);padding-top:14px}
+.kpi b{display:block;font-size:30px;letter-spacing:-.03em}
+.ladder{position:relative;height:120px;border-bottom:1px solid var(--ink);margin:30px 0 40px}
+.pt{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;font-size:11px;white-space:nowrap}
+.pt i{display:block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin:4px auto 0}
+.pt.us i{background:var(--green);width:14px;height:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.card h3{margin:0 0 6px;font-size:16px}
+.pill{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;margin-right:4px;border:1px solid currentColor}
+.high{color:var(--red)}.medium{color:var(--amber)}.low{color:var(--green)}
+.chip{display:inline-block;font-size:12px;border-radius:6px;padding:2px 6px;margin:3px 3px 0 0}
+.plus{background:#E6F4EC;color:#1F5E3E}.minus{background:#FBF0DC;color:#7A4E0E}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:12px;color:var(--mut)}
+a{color:var(--ink)}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="mut" id="sub"></p>
+<div class="kpis" id="kpis"></div>
+
+<h2>Entry price per month (cheapest paid plan)</h2>
+<div class="ladder" id="ladder" aria-label="Entry price ladder"></div>
+
+<h2>Competitors</h2>
+<div class="cards" id="cards"></div>
+
+<h2>All competitors, by threat</h2>
+<table><thead><tr><th>Company</th><th>Group</th><th>Entry price</th><th>Size</th><th>Threat</th><th>Links</th><th>Checked</th></tr></thead><tbody id="rows"></tbody></table>
+
+<h2>Where we win · where we lose · three moves</h2>
+<div id="sowhat"></div>
+<p class="mono mut" id="foot"></p>
+</main>
+<script>
+const DATA = {
+  title: "Competitor board – <your product>",
+  subtitle: "Category · markets · checked <YYYY-MM-DD>",
+  currency: "EUR",
+  us: { name: "Us", entry: 49 },
+  competitors: [
+    { name: "Example Rival", group: "direct", entry: 79, size: "120 staff (LinkedIn, 2026-12)", maturity: "established",
+      threat: "high", threatWhy: "same buyer, strong brand", plus: ["Free plan"], minus: ["Mobile app"],
+      site: "https://example.com", pricing: "https://example.com/pricing", checked: "2026-12-15" }
+  ],
+  win: ["…"], lose: ["…"], moves: ["…"]
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const order = { high: 0, medium: 1, low: 2 };
+const comps = [...DATA.competitors].sort((a, b) => order[a.threat] - order[b.threat]);
+$("title").textContent = DATA.title; $("sub").textContent = DATA.subtitle;
+const paid = comps.filter((c) => typeof c.entry === "number" && c.entry > 0).map((c) => c.entry).sort((a, b) => a - b);
+const median = paid.length ? paid[Math.floor(paid.length / 2)] : null;
+$("kpis").innerHTML = [
+  [comps.length, "competitors tracked"],
+  [comps.filter((c) => c.maturity === "established").length, "established players"],
+  [paid.length ? paid[0] + " " + DATA.currency : "–", "cheapest entry / month"],
+  [median !== null ? median + " " + DATA.currency : "–", "median entry / month"]
+].map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span class="mut">${esc(l)}</span></div>`).join("");
+const all = [...comps.filter((c) => typeof c.entry === "number"), { ...DATA.us, us: true }];
+const max = Math.max(...all.map((c) => c.entry), 1);
+$("ladder").innerHTML = all.map((c, i) => `<div class="pt ${c.us ? "us" : ""}" style="left:${4 + (c.entry / max) * 92}%;bottom:${(i % 3) * 26}px">${esc(c.name)}<br>${esc(c.entry)}<i></i></div>`).join("");
+$("cards").innerHTML = comps.map((c) => `<div class="card"><h3>${esc(c.name)}</h3>
+  <span class="pill ${esc(c.threat)}">threat: ${esc(c.threat)}</span><span class="pill">${esc(c.maturity)}</span>
+  <p class="mut" style="margin:8px 0 4px">${esc(c.threatWhy)}</p>
+  ${(c.plus || []).map((x) => `<span class="chip plus">+ ${esc(x)}</span>`).join("")}
+  ${(c.minus || []).map((x) => `<span class="chip minus">− ${esc(x)}</span>`).join("")}</div>`).join("");
+$("rows").innerHTML = comps.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.group)}</td><td>${typeof c.entry === "number" ? esc(c.entry) + " " + esc(DATA.currency) : "quote only"}</td><td>${esc(c.size)}</td><td><span class="pill ${esc(c.threat)}">${esc(c.threat)}</span></td><td><a href="${esc(c.site)}">site</a> · ${c.pricing ? `<a href="${esc(c.pricing)}">pricing</a>` : "no pricing page"}</td><td class="mono">${esc(c.checked)}</td></tr>`).join("");
+const list = (t, xs) => `<p><b>${t}</b></p><ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+$("sowhat").innerHTML = list("Where we win", DATA.win) + list("Where we lose", DATA.lose) + list("Three moves", DATA.moves);
+$("foot").textContent = "+ = we have it, they don't · − = they have it, we don't · prices as published on the checked date · est. = estimate";
+</script>
+</body>
+</html>

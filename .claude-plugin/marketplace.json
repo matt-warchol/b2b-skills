@@ -1,0 +1,12 @@
+{
+  "name": "b2b-skills",
+  "owner": { "name": "Matt Warcholinski", "url": "https://avo42.com" },
+  "plugins": [
+    {
+      "name": "b2b-skills",
+      "source": "./",
+      "description": "20 small skills for sales, marketing and account management.",
+      "version": "1.0.0"
+    }
+  ]
+}
