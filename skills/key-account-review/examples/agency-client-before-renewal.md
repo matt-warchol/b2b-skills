@@ -1,8 +1,8 @@
 # Example: health check and risk radar before a renewal
 
-> Test run on 15 Dec 2026 with **sample** account notes (made-up client of a digital agency), using the health score and risk radar from `references/`.
+The client and the notes are invented.
 
-## Input
+## The prompt
 
 > Health check on our biggest client before the renewal in March. Notes below.
 >
@@ -13,10 +13,10 @@
 > - Day-to-day contact (product owner, Tomasz) is still friendly, asked us about an app for field engineers.
 > - Invoices paid on time. Their procurement asked in Dec for "all vendor contracts for review".
 
-## Output
+## The result
 
 ```
-Helix Energy · Score 9/20 (At risk) · Risk: High · Renewal in 106 days · Value €18k/month
+Helix Energy, Score 9/20 (At risk), Risk: High, Renewal in 106 days, Value €18k/month
 ```
 
 **Health score**
@@ -45,7 +45,7 @@ Lowest: sponsor contact, who signs, delivery, last promise.
 | Contract review | 2 | procurement wants "all vendor contracts" |
 | Complaints / escalations | 2 | 3 in Nov, 1 open 34 days |
 | Only one contact | 2 | Tomasz |
-| **Total** | **11 → High** | |
+| **Total** | **11, High** | |
 
 **What it might mean (guesses):** the new CDO may be reviewing vendors before setting a budget; the open bug could be the first thing they hear about us.
 
@@ -65,7 +65,7 @@ Lowest: sponsor contact, who signs, delivery, last promise.
 | Confirm who signs the renewal | account manager | 15 Jan |
 | Scope the field-engineer app with Tomasz (hold until risk is Medium) | account manager + architect | after the CDO meeting |
 
-**Renewal runway (from today, day −106):** results review with the CDO by day −90 · proposal by −60 · paperwork at −30. Hold any expansion or rate change until the CDO meeting has happened.
+**Renewal runway (from today, day −106):** results review with the CDO by day −90, proposal by −60, paperwork at −30. Hold any expansion or rate change until the CDO meeting has happened.
 
 ## What changed vs the first version of this skill
 

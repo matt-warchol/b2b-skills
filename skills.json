@@ -2,7 +2,7 @@
   "name": "b2b-skills",
   "repo": "matt-warchol/b2b-skills",
   "site": "https://avo42.com/b2b-skills",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "groups": [
     {
       "id": "tenders",
@@ -66,14 +66,14 @@
       "browser": false,
       "apps": [],
       "without": "Web search mostly finds old or closed tenders, and TED's pages come back empty to AI.",
-      "with": "A tested route through TED's free search API, 45 checked CPV codes and phrases in 6 languages. Test: 39 open notices, best 10.",
+      "with": "A tested route through TED's free search API, 45 checked CPV codes and phrases in 6 languages.",
       "extras": [
         "scripts/ted_search.py",
         "references/cpv-by-industry.md",
         "references/portals.md"
       ],
       "example": "skills/tender-finder/examples/software-house-poland.md",
-      "exampleTitle": "Polish software house: 39 open notices, best 10",
+      "exampleTitle": "A Polish software house, best 10 of 39 open notices",
       "prompt": "Find public tenders for our company: we build custom web and mobile apps for public-sector clients, 60 people, Poland. Look in Poland and at the EU institutions.",
       "demo": {
         "steps": [
@@ -112,6 +112,12 @@
             "Maybe"
           ]
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/free-tools",
+        "title": "Free tender tools",
+        "text": "CPV code finder and search builder. For new matching tenders every day, there is RFPzen."
       }
     },
     {
@@ -126,7 +132,7 @@
       "with": "Reads the official notice XML: award weights, knock-out conditions, deadlines. Scores 8 factors and writes the buyer questions in the buyer's language.",
       "extras": [],
       "example": "skills/tender-go-no-go/examples/powiat-tarnogorski-e-services.md",
-      "exampleTitle": "County e-services tender: GO WITH A PARTNER (10/16)",
+      "exampleTitle": "A county e-services tender, scored 10 out of 16",
       "prompt": "Should we bid on this? <link>. We're a 60-person software house, two e-services references, ISO 27001, no geodesy work.",
       "demo": {
         "steps": [
@@ -142,6 +148,12 @@
           "Price is 60% of the score, deadline 4 Jan",
           "Next: call 2 geodesy vendors by 17 Dec"
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/audit",
+        "title": "Free tender audit",
+        "text": "See which open tenders fit your company before you score them one by one."
       }
     },
     {
@@ -160,8 +172,8 @@
       "without": "You type who, when and why; you get a generic company summary.",
       "with": "Finds the meeting in your calendar, reads past emails and notes, lists open promises, and states the one outcome the meeting must produce.",
       "extras": [],
-      "example": "skills/meeting-prep/examples/software-mansion-first-call.md",
-      "exampleTitle": "First call with a listed software house",
+      "example": "skills/meeting-prep/examples/first-call-software-house.md",
+      "exampleTitle": "A first call with a listed software house",
       "prompt": "Prep me for my next meeting with <company> (it's in my calendar). We sell <what>.",
       "demo": {
         "steps": [
@@ -177,6 +189,12 @@
           "Ask: who owns growth for your top clients?",
           "Leave alone: their leadership change"
         ]
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/free-tools/client-meeting-agenda-generator/",
+        "title": "Free meeting agenda generator",
+        "text": "Turn the brief into an agenda with owners and dates."
       }
     },
     {
@@ -196,7 +214,7 @@
       "with": "Pulls the transcript from your notes app, quotes the client's own words, drafts the email in the thread, flags what you still don't know.",
       "extras": [],
       "example": "skills/call-follow-up/examples/discovery-call.md",
-      "exampleTitle": "Discovery call → email + CRM note",
+      "exampleTitle": "A discovery call turned into an email and a CRM note",
       "prompt": "Write the follow-up for today's call with <company> (it's in my notes app) and the CRM note.",
       "demo": {
         "steps": [
@@ -212,6 +230,12 @@
           "Unknown: budget range, the other agency",
           "Sends nothing without your OK"
         ]
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/free-tools/client-follow-up-email-generator/",
+        "title": "Free follow-up email generator",
+        "text": "For the client who went quiet after your first email."
       }
     },
     {
@@ -233,7 +257,7 @@
         "references/emails.md"
       ],
       "example": "skills/proposal-creator/examples/armiqo-pilot.md",
-      "exampleTitle": "Pilot offer in Armiqo's brand (dark look)",
+      "exampleTitle": "A pilot offer in Armiqo’s brand",
       "prompt": "Write a proposal for <client> after today's call (notes below). Our site: <your website>. Prices: <price list or 'propose'>. Look: founder, clean, dark or corporate. Sender: <name>.",
       "demo": {
         "steps": [
@@ -243,6 +267,12 @@
           "PDF: 2 pages, both footers visible"
         ],
         "image": "skills/proposal-creator/examples/armiqo-pilot/offer-p1.png"
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/free-tools/client-proposal-generator/",
+        "title": "Free proposal generator",
+        "text": "A shorter route for a client you already have: pilot, expansion or renewal."
       }
     },
     {
@@ -259,14 +289,14 @@
         "CRM"
       ],
       "without": "General advice: \"stay close to your client, schedule a QBR\".",
-      "with": "Matt Warcholinski's playbook from growing an agency to 110 people (Armiqo Brain): 10-question score, risk signals with first-48-hour moves, a dated runway. Test: the same account went from \"Amber\" to \"High\".",
+      "with": "Matt Warcholinski's playbook from growing an agency to 110 people (Armiqo Brain): 10-question score, risk signals with first-48-hour moves, a dated runway.",
       "extras": [
         "references/health-score.md",
         "references/risk-radar.md",
         "references/renewal-and-qbr.md"
       ],
       "example": "skills/key-account-review/examples/agency-client-before-renewal.md",
-      "exampleTitle": "Sponsor left, vendor review, renewal in March",
+      "exampleTitle": "A client whose sponsor left before the renewal",
       "prompt": "Health check on our biggest client before the renewal in March. Here are the last meeting notes and the email thread with their new ops director.",
       "demo": {
         "steps": [
@@ -282,6 +312,12 @@
           "Fix the 34-day-old bug today (needs no reply)",
           "Tell the head of accounts today"
         ]
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/free-tools/customer-health-score-builder/",
+        "title": "Free health score builder",
+        "text": "Set your own weights and see every key account as green, amber or red."
       }
     },
     {
@@ -296,7 +332,7 @@
       "with": "Writes into the same file with a source per answer, flags old evidence, routes open questions to IT, legal or HR, and refuses claims you can't back.",
       "extras": [],
       "example": "skills/security-questionnaire/examples/fill-bank-questionnaire.md",
-      "exampleTitle": "15 questions: 10 answered, 4 routed to owners",
+      "exampleTitle": "A bank’s 15 questions, 10 answered and 4 sent to owners",
       "prompt": "Fill in this vendor security questionnaire. Use our last questionnaires and our security policy (attached). Anything unclear goes to our CTO.",
       "demo": {
         "steps": [
@@ -312,6 +348,12 @@
           "DR test last on record Nov 2024 → CTO",
           "Answer library saved for next time"
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/autofill",
+        "title": "Autofill for Chrome",
+        "text": "A free extension that fills questionnaires in web forms from your approved answers."
       }
     },
     {
@@ -328,7 +370,7 @@
       "with": "Audits the page, writes within LinkedIn's limits, then fills each field in your browser and asks before every save.",
       "extras": [],
       "example": "skills/linkedin-optimizer/examples/rfpzen-company-page.md",
-      "exampleTitle": "RFPzen company page: tagline, About, specialties, button",
+      "exampleTitle": "RFPzen’s company page",
       "prompt": "Fix our LinkedIn company page: <linkedin url>, our site is <website>. We want more demo requests from operations managers.",
       "demo": {
         "steps": [
@@ -344,6 +386,12 @@
           "3 first posts drafted",
           "Nothing posted without you"
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/",
+        "title": "RFPzen",
+        "text": "The site this example was written from."
       }
     },
     {
@@ -362,7 +410,7 @@
         "references/directories.csv"
       ],
       "example": "skills/directory-listing/examples/rfpzen-listing-pack.md",
-      "exampleTitle": "RFPzen: shortlist, listing pack, log",
+      "exampleTitle": "RFPzen on B2B directories",
       "prompt": "List our product on the B2B directories that matter. Site: <url>, pricing: <url>.",
       "demo": {
         "steps": [
@@ -401,6 +449,12 @@
             "Skip"
           ]
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/",
+        "title": "RFPzen",
+        "text": "The product listed in this example."
       }
     },
     {
@@ -414,8 +468,8 @@
       "without": "Generic SEO tips.",
       "with": "Quotes your page, checks robots.txt for AI crawlers, runs 10 buyer questions, and gives ready rewrites ranked by impact.",
       "extras": [],
-      "example": "skills/visibility-check/examples/armiqo-ai-search.md",
-      "exampleTitle": "Early-stage product: invisible to AI, and why",
+      "example": "skills/visibility-check/examples/early-product-ai-search.md",
+      "exampleTitle": "A young product that AI doesn’t know yet",
       "prompt": "Check our landing page <url> and whether ChatGPT recommends us. Competitors: <a>, <b>.",
       "demo": {
         "steps": [
@@ -431,38 +485,52 @@
           "Two honest comparison pages",
           "Re-ask the same 10 questions monthly"
         ]
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/",
+        "title": "Armiqo",
+        "text": "Key account management for agencies, in Slack and Teams."
       }
     },
     {
       "id": "competitor-analysis",
       "group": "proof",
       "title": "Competitor analysis",
-      "oneLiner": "Competitors on one screen: alive or not, prices, gaps, threat, every fact sourced and dated.",
-      "when": "Quarterly, and before a pricing or positioning change.",
+      "oneLiner": "See where you stand: price against what each plan really does, whether your prices hold up, and what to say in a deal.",
+      "when": "Every quarter, and before a pricing or positioning change.",
       "browser": false,
       "apps": [],
       "without": "A list of names from memory, with prices that may be years old.",
-      "with": "Checks each company is alive (2 dated signals), sources every price and feature, and builds a one-screen board with battle lines for sales.",
+      "with": "Reads every pricing page itself, prices each plan for your team size and checks your own prices against every match. Facts without a source or a date are refused.",
       "extras": [
-        "references/board-template.html"
+        "references/board-template.html",
+        "references/data-format.md",
+        "scripts/build_board.py"
       ],
-      "example": "skills/competitor-analysis/examples/quick-armiqo-vs-demandfarm.md",
-      "exampleTitle": "Quick mode: Armiqo vs DemandFarm",
-      "prompt": "Full competitor analysis for us: <website>, we sell <what> to <whom> in <markets>. Known rivals: <a>, <b>.",
+      "example": "skills/competitor-analysis/examples/full-sample-agency-tools.md",
+      "exampleTitle": "An invented agency tool and its 6 rivals",
+      "prompt": "Full competitor analysis for us: <website>, we sell <what> to <whom> in <markets>. Are we priced right? Known rivals: <a>, <b>.",
       "demo": {
         "steps": [
-          "DemandFarm: pricing page + G2 (checked today)",
-          "Prices: \"reach out\" on every tier",
-          "+3 / −5 features vs us",
-          "Battle lines for sales"
+          "Every pricing page read on the same day",
+          "Every plan priced for your team size",
+          "Features compared, unknowns kept",
+          "Your prices checked against every match"
         ],
-        "verdict": "Threat: low–medium · different buyer size",
+        "verdict": "Studio holds at €89, Agency needs proof at €219",
         "bullets": [
-          "We win: agencies 20–200 people, Slack-first teams",
-          "We lose: org charts, reviews, security pack",
-          "\"We looked at DemandFarm\" → show the Slack routine",
-          "Refresh monthly"
+          "Next plan that does as much as Studio: €180",
+          "Three rivals write invoice lines with AI",
+          "The cheapest rival already has Slack reminders",
+          "Refresh every quarter"
         ]
+      },
+      "related": {
+        "brand": "RFPzen",
+        "url": "https://rfpzen.com/compare",
+        "title": "RFPzen comparison pages",
+        "text": "How we compare RFPzen with other tools in public."
       }
     },
     {
@@ -481,7 +549,7 @@
         "references/case-study-template.html"
       ],
       "example": "skills/case-study-from-call/examples/carrier-portal.md",
-      "exampleTitle": "Carrier portal: 600 → under 100 emails a month",
+      "exampleTitle": "A carrier portal that cut 600 emails a month to under 100",
       "prompt": "Here's the transcript of my call with <client>. Write the case study; they're OK being named.",
       "demo": {
         "steps": [
@@ -491,6 +559,12 @@
           "Approval email + 5 claims to confirm"
         ],
         "image": "skills/case-study-from-call/examples/case-study-template-sample.png"
+      },
+      "related": {
+        "brand": "Armiqo",
+        "url": "https://armiqo.com/free-tools/referral-request-email-generator/",
+        "title": "Free referral email generator",
+        "text": "Ask the same happy client for an introduction."
       }
     }
   ]

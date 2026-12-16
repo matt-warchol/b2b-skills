@@ -1,8 +1,8 @@
-# Example: discovery call notes → email, CRM note, to-dos
+# Example: discovery call notes to email, CRM note, to-dos
 
-> Test run on 15 Dec 2026 with **sample** notes (made-up call).
+The client and the call are invented.
 
-## Input (messy notes, as typed during the call)
+## The prompt (messy notes, as typed during the call)
 
 ```
 call w/ Nordwind Logistik 15.12, Jana (ops director), Piotr (IT lead)
@@ -18,7 +18,7 @@ call w/ Nordwind Logistik 15.12, Jana (ops director), Piotr (IT lead)
 - next: workshop w/ Piotr + our architect, early Jan
 ```
 
-## Output
+## The result
 
 ### 1. Follow-up email
 **Subject:** Next steps: carrier portal workshop in early January
@@ -43,26 +43,26 @@ Best regards,
 ### 2. CRM note
 ```
 Date: 2026-12-15         Type: discovery
-Attendees: Jana – ops director (them, project owner); Piotr – IT lead (them); [us]
+Attendees: Jana, ops director (them, project owner); Piotr, IT lead (them); [us]
 Situation: carrier portal is fragile; 3 FTE answer status emails; earlier SaaS dropped after 4 months (too rigid)
 Pains (their words): "held together with tape", "we bleed carriers"
 Impact / numbers: 3 FTE on status emails; ~2 carriers lost per month (unconfirmed, Jana's estimate)
-Budget: "money for this in Q1" – no number
+Budget: "money for this in Q1", no number
 Timeline: live before the summer peak (June)
 Decision: Jana owns; CFO signs above 100k (currency not stated)
 Competition: one other agency (name unknown)
-Next step: SAP workshop with Piotr + our architect – owner: [us] – date: 7–9 Jan (proposed)
-Suggested stage: Discovery → Qualified (clear pain, owner, timeline; budget unconfirmed)
+Next step: SAP workshop with Piotr + our architect. Owner: [us]. Date: 7–9 Jan (proposed)
+Suggested stage: from Discovery to Qualified (clear pain, owner, timeline; budget unconfirmed)
 ```
 
 ### 3. Our to-dos
-- [ ] Send logistics case study – [me] – today
-- [ ] Intro to our SAP lead – [me] – by 18 Dec
-- [ ] Book architect for 7–9 Jan – [me] – by 17 Dec
+- [ ] Send logistics case study ([me]) today
+- [ ] Intro to our SAP lead ([me]) by 18 Dec
+- [ ] Book architect for 7–9 Jan ([me]) by 17 Dec
 
 ### 4. Still unknown
 1. Budget range, and whether it's above the CFO's 100k line.
 2. What exactly made the last SaaS fail (features, adoption, integration?).
 3. Who the other agency is and how far along they are.
-4. How "~2 carriers a month" is measured – can they share the number?
+4. How "~2 carriers a month" is measured. Can they share the number?
 5. Does the CFO need to meet us before a proposal?

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor board</title>
+<!-- Filled by scripts/build_board.py. Do not edit by hand: change the facts file and build again. -->
+<style>
+:root{--bg:#FBFAF7;--card:#fff;--ink:#141413;--ink2:#4A4945;--mut:#6B6A65;--line:#E4E2DB;--rival:#8F8D86;--us:#23704A;--us-bg:#E5F1EA;--warn:#8A5A0B;--warn-bg:#FAEFD9;--bad:#A8322A;--bad-bg:#FAE6E3;--f:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}h3{font-size:17px;margin:0}
+p{margin:0;text-wrap:pretty}section{margin-top:72px}.mut{color:var(--mut)}.sm{font-size:14px}.sub{color:var(--mut);margin-bottom:24px}
+.lead{font-size:18px;color:var(--ink2);margin-top:18px}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--us);outline-offset:2px}
+.map{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px 10px}
+svg{display:block;width:100%;height:auto;font-family:var(--f)}svg text{fill:var(--mut);font-size:12.5px}svg .nm,svg .us{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}svg .nm{fill:var(--ink2);font-weight:500}svg .us{fill:var(--us);font-weight:700;font-size:14px}
+.r{transition:opacity 150ms ease}.dim .r:not(.on){opacity:.18}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.45;max-width:260px;opacity:0;transition:opacity 120ms ease;z-index:2}.tip.on{opacity:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14px;color:var(--mut)}.key i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle;background:var(--rival)}.key i.u{background:var(--us);height:4px}
+.ver{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;border-top:1px solid var(--ink);padding-top:22px}
+.ver .p{font-size:40px;letter-spacing:-.035em;font-weight:600;line-height:1.1;margin:4px 0 12px;font-variant-numeric:tabular-nums}.ver .p small{font-size:15px;letter-spacing:0;font-weight:400;color:var(--mut)}
+.t{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:3px 9px;white-space:nowrap;background:var(--us-bg);color:var(--us)}.t.w{background:var(--warn-bg);color:var(--warn)}.t.b{background:var(--bad-bg);color:var(--bad)}.t.n{background:#EFEDE6;color:var(--ink2)}
+.bars{display:grid;gap:9px;margin-top:30px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}.bar div{display:flex;align-items:center;gap:10px}.bar i{height:12px;border-radius:0 4px 4px 0;background:var(--rival);min-width:3px}.bar.u{font-weight:600}.bar.u i{background:var(--us)}.bar b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>*{border-bottom:0}thead th{font-weight:600;color:var(--ink2);vertical-align:bottom}
+.mx th,.mx td{text-align:center;padding:9px 8px;min-width:84px}.mx th:first-child{text-align:left;min-width:190px;position:sticky;left:0;background:var(--card);font-weight:500}.mx thead th{font-size:13px;line-height:1.25}.mx .u{background:var(--us-bg)}.mx .grp th{background:var(--bg)!important;font-weight:600;color:var(--mut);padding-top:16px}
+.m{display:inline-block;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--ink2);vertical-align:middle}.m.yes{background:var(--ink2)}.m.partial{background:linear-gradient(90deg,var(--ink2) 50%,transparent 50%)}.m.no{border-color:#C9C6BC}.u .m{border-color:var(--us)}.u .m.yes{background:var(--us)}.u .m.partial{background:linear-gradient(90deg,var(--us) 50%,transparent 50%)}.m.unknown{border:0;width:auto;height:auto;color:var(--mut);line-height:1}.m.unknown:before{content:"?"}
+.riv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.rv{border-top:1px solid var(--line);padding:22px 0 26px}.rv header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rv header span{color:var(--mut);font-size:14px;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.say{border-left:3px solid var(--us);padding-left:14px;margin-top:14px}.say b{display:block}
+ol.mv{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}ol.mv li{border-top:1px solid var(--ink);padding-top:14px}ol.mv b{display:block;font-size:17px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}.two ul{padding-left:18px;margin:10px 0 0}.two li{margin:7px 0}
+footer{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:14px}footer p{margin-bottom:8px}
+@media(max-width:720px){main{padding:36px 16px 64px}section{margin-top:56px}.riv,.two{grid-template-columns:minmax(0,1fr)}.two{gap:28px}.bar{grid-template-columns:104px minmax(0,1fr)}.mx th:first-child{min-width:130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="app"><noscript>Open this file in a browser with scripts turned on.</noscript></main>
+<script>
+const D = {"title": "Tallybrook and 6 rivals", "subtitle": "Time tracking and invoicing for agencies, with invented companies", "checked": "2026-12-16", "currency": "EUR", "team_size": 10, "rates": {"USD": 0.9317}, "rates_note": "the rate of 15 December 2026", "maker": "A sample board with invented companies.", "jobs": ["Tracks time", "Builds the invoice", "Chases late payers", "Shows profit per client"], "features": [{"key": "free", "label": "Free plan"}, {"key": "budget", "label": "Budget alerts"}, {"key": "retainers", "label": "Retainers"}, {"key": "approval", "label": "Client approves hours"}, {"key": "margin", "label": "Profit per client"}, {"key": "ai", "label": "AI writes invoice lines"}, {"key": "xero", "label": "Xero and QuickBooks"}, {"key": "slack", "label": "Slack reminders"}, {"key": "mobile", "label": "Mobile app"}, {"key": "sso", "label": "Single sign-on"}, {"key": "users", "label": "Unlimited users"}], "us": {"name": "Tallybrook", "source": "https://tallybrook.example/pricing", "checked": "2026-12-16", "plans": [{"name": "Free", "price": 0, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["yes", "no", "no", "no"], "note": "", "depth": 1, "cost": 0}, {"name": "Studio", "price": 89, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["yes", "yes", "yes", "no"], "note": "billed yearly", "depth": 3, "cost": 89}, {"name": "Agency", "price": 219, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["yes", "yes", "yes", "partial"], "note": "billed yearly", "depth": 3.5, "cost": 219}], "features": {"free": {"mark": "yes", "plan": "Free"}, "budget": {"mark": "yes", "plan": "Studio"}, "retainers": {"mark": "yes", "plan": "Studio"}, "approval": {"mark": "yes", "plan": "Agency"}, "margin": {"mark": "partial", "plan": "Agency"}, "ai": {"mark": "no"}, "xero": {"mark": "yes", "plan": "Studio"}, "slack": {"mark": "no"}, "mobile": {"mark": "yes", "plan": "Free"}, "sso": {"mark": "no"}, "users": {"mark": "yes", "plan": "Studio"}}, "entry": 89, "depth": 3.5}, "rivals": [{"name": "Hourmoor", "source": "https://hourmoor.example/pricing", "checked": "2026-12-16", "same_buyer": "yes", "why": "The closest match. Priced per person, so it gets expensive as the team grows.", "plans": [{"name": "Team", "price": 12, "currency": "EUR", "per": "user", "max_users": null, "jobs": ["yes", "yes", "partial", "no"], "note": "billed yearly", "depth": 2.5, "cost": 120}, {"name": "Business", "price": 18, "currency": "EUR", "per": "user", "max_users": null, "jobs": ["yes", "yes", "yes", "no"], "note": "billed yearly", "depth": 3, "cost": 180}], "features": {"free": {"mark": "no"}, "budget": {"mark": "yes", "plan": "Team"}, "retainers": {"mark": "yes", "plan": "Business"}, "approval": {"mark": "yes", "plan": "Business"}, "margin": {"mark": "unknown"}, "ai": {"mark": "yes", "plan": "Business", "words": "Invoices that write themselves"}, "xero": {"mark": "yes", "plan": "Team"}, "slack": {"mark": "yes", "plan": "Team"}, "mobile": {"mark": "yes", "plan": "Team"}, "sso": {"mark": "yes", "plan": "Business"}, "users": {"mark": "no"}}, "say": "We already use Hourmoor", "show": "Same three jobs for €180 a month at 10 people. Studio is €89, however many you hire.", "alive": [{"signal": "Pricing page read in full", "url": "https://hourmoor.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://hourmoor.example/changelog", "date": "2026-11-24"}], "entry": 120, "depth": 3, "close": 93, "we_only": ["Free plan", "Unlimited users"], "they_only": ["AI writes invoice lines", "Slack reminders", "Single sign-on"]}, {"name": "Clockfern", "source": "https://clockfern.example/pricing", "checked": "2026-12-16", "same_buyer": "yes", "why": "Same small agencies, at the lowest price. Stops once the invoice is out.", "plans": [{"name": "Basic", "price": 4, "currency": "EUR", "per": "user", "max_users": null, "jobs": ["yes", "no", "no", "no"], "note": "billed yearly", "depth": 1, "cost": 40}, {"name": "Pro", "price": 9, "currency": "EUR", "per": "user", "max_users": null, "jobs": ["yes", "yes", "no", "no"], "note": "billed yearly", "depth": 2, "cost": 90}], "features": {"free": {"mark": "no"}, "budget": {"mark": "yes", "plan": "Pro"}, "retainers": {"mark": "unknown"}, "approval": {"mark": "no"}, "margin": {"mark": "no"}, "ai": {"mark": "unknown"}, "xero": {"mark": "yes", "plan": "Pro"}, "slack": {"mark": "yes", "plan": "Basic", "words": "Daily Slack nudges"}, "mobile": {"mark": "yes", "plan": "Basic"}, "sso": {"mark": "unknown"}, "users": {"mark": "no"}}, "say": "Clockfern is €4", "show": "Per person. For 10 people Pro costs €90, and nobody chases the late invoices.", "alive": [{"signal": "Pricing page read in full", "url": "https://clockfern.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://clockfern.example/changelog", "date": "2026-11-24"}], "entry": 40, "depth": 2, "close": 79, "we_only": ["Free plan", "Client approves hours", "Unlimited users"], "they_only": ["Slack reminders"]}, {"name": "Studioledge", "source": "https://studioledge.example/pricing", "checked": "2026-12-16", "same_buyer": "partial", "why": "Sells to agencies of 50 and more. The only one that does all four jobs.", "plans": [{"name": "Core", "price": 19, "currency": "USD", "per": "user", "max_users": null, "jobs": ["yes", "yes", "no", "partial"], "note": "", "depth": 2.5, "cost": 177}, {"name": "Scale", "price": 45, "currency": "USD", "per": "user", "max_users": null, "jobs": ["yes", "yes", "yes", "yes"], "note": "", "depth": 4, "cost": 419}], "features": {"free": {"mark": "no"}, "budget": {"mark": "yes", "plan": "Core"}, "retainers": {"mark": "yes", "plan": "Core"}, "approval": {"mark": "yes", "plan": "Scale"}, "margin": {"mark": "yes", "plan": "Scale", "words": "Live margin by client"}, "ai": {"mark": "yes", "plan": "Scale"}, "xero": {"mark": "yes", "plan": "Core"}, "slack": {"mark": "unknown"}, "mobile": {"mark": "unknown"}, "sso": {"mark": "yes", "plan": "Scale"}, "users": {"mark": "no"}}, "say": "Studioledge shows our margins", "show": "It does, for €419. Ask whether they need it live or once a month.", "alive": [{"signal": "Pricing page read in full", "url": "https://studioledge.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://studioledge.example/changelog", "date": "2026-11-24"}], "entry": 177, "depth": 4, "close": 75, "we_only": ["Free plan", "Unlimited users"], "they_only": ["AI writes invoice lines", "Single sign-on"]}, {"name": "Billmoor", "source": "https://billmoor.example/pricing", "checked": "2026-12-16", "same_buyer": "partial", "why": "Freelancers and tiny studios. Strong on getting paid, no timesheets.", "plans": [{"name": "Start", "price": 29, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["no", "yes", "partial", "no"], "note": "billed yearly", "depth": 1.5, "cost": 29}, {"name": "Plus", "price": 59, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["no", "yes", "yes", "no"], "note": "billed yearly", "depth": 2, "cost": 59}], "features": {"free": {"mark": "no"}, "budget": {"mark": "no"}, "retainers": {"mark": "yes", "plan": "Plus"}, "approval": {"mark": "no"}, "margin": {"mark": "no"}, "ai": {"mark": "yes", "plan": "Plus", "words": "AI line items"}, "xero": {"mark": "yes", "plan": "Start"}, "slack": {"mark": "unknown"}, "mobile": {"mark": "yes", "plan": "Start"}, "sso": {"mark": "no"}, "users": {"mark": "yes", "plan": "Plus"}}, "say": "Billmoor gets us paid", "show": "It does. You still need a second tool for the hours.", "alive": [{"signal": "Pricing page read in full", "url": "https://billmoor.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://billmoor.example/changelog", "date": "2026-11-24"}], "entry": 29, "depth": 2, "close": 54, "we_only": ["Free plan", "Budget alerts", "Client approves hours"], "they_only": ["AI writes invoice lines"]}, {"name": "Plumlog", "source": "https://plumlog.example/pricing", "checked": "2026-12-16", "same_buyer": "partial", "why": "A time tracker first. Profit reports come with the Team plan.", "plans": [{"name": "Solo", "price": 15, "currency": "EUR", "per": "company", "max_users": 1, "jobs": ["yes", "no", "no", "no"], "note": "1 user", "depth": 1, "cost": null}, {"name": "Team", "price": 149, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["yes", "partial", "no", "no"], "note": "up to 15 users", "depth": 1.5, "cost": 149}], "features": {"free": {"mark": "no"}, "budget": {"mark": "yes", "plan": "Team"}, "retainers": {"mark": "no"}, "approval": {"mark": "unknown"}, "margin": {"mark": "partial", "plan": "Team"}, "ai": {"mark": "no"}, "xero": {"mark": "no"}, "slack": {"mark": "yes", "plan": "Team"}, "mobile": {"mark": "yes", "plan": "Solo"}, "sso": {"mark": "unknown"}, "users": {"mark": "no"}}, "say": "Plumlog has nicer timesheets", "show": "Ask who turns them into invoices at the end of the month.", "alive": [{"signal": "Pricing page read in full", "url": "https://plumlog.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://plumlog.example/changelog", "date": "2026-11-24"}], "entry": 149, "depth": 1.5, "close": 46, "we_only": ["Free plan", "Retainers", "Xero and QuickBooks", "Unlimited users"], "they_only": ["Slack reminders"]}, {"name": "Paydrift", "source": "https://paydrift.example/pricing", "checked": "2026-12-16", "same_buyer": "no", "why": "Collects late invoices for finance teams.", "plans": [{"name": "Standard", "price": null, "currency": "EUR", "per": "company", "max_users": null, "jobs": ["no", "no", "yes", "no"], "note": "price on request", "depth": 1, "cost": null}], "features": {"free": {"mark": "no"}, "budget": {"mark": "unknown"}, "retainers": {"mark": "unknown"}, "approval": {"mark": "unknown"}, "margin": {"mark": "unknown"}, "ai": {"mark": "unknown"}, "xero": {"mark": "yes", "plan": "Standard"}, "slack": {"mark": "unknown"}, "mobile": {"mark": "unknown"}, "sso": {"mark": "yes", "plan": "Standard"}, "users": {"mark": "unknown"}}, "say": "Finance wants Paydrift", "show": "A different job. It starts when the invoice is already late.", "alive": [{"signal": "Pricing page read in full", "url": "https://paydrift.example/pricing", "date": "2026-12-16"}, {"signal": "Release note from November", "url": "https://paydrift.example/changelog", "date": "2026-11-24"}], "entry": null, "depth": 1, "close": 14, "we_only": ["Free plan"], "they_only": ["Single sign-on"]}], "headline": "Studio does three of the four jobs for €89. The next plan that does costs €180.", "win": ["Studio costs €89 for the whole team. Hourmoor does the same jobs for €180.", "Unlimited users on paid plans. Four of the six rivals charge per person or cap seats.", "A free plan that keeps working."], "lose": ["AI invoice lines. Three rivals have them, we don’t.", "Slack reminders. Clockfern has them from €40.", "Live profit per client. Ours is a monthly report."], "moves": [{"do": "Put Slack reminders in Studio", "why": "The cheapest rival already has them, so buyers expect them at €89."}, {"do": "Finish live profit reports", "why": "Agency at €219 is the plan that needs proof. This is what separates it from Hourmoor at €180."}, {"do": "Say “for the whole team” next to the price", "why": "Most rivals charge per person. It’s the easiest difference to explain."}], "verdicts": [{"plan": "Studio", "cost": 89, "depth": 3, "verdict": "Holds", "text": "No plan with a public price does as much for less. The next one that matches it: Hourmoor Business at €180."}, {"plan": "Agency", "cost": 219, "depth": 3.5, "verdict": "Needs proof", "text": "Nothing cheaper does as much, but Hourmoor Business at €180 comes within half a step. The next one that matches it: Studioledge Scale at €419."}], "ideas": [{"what": "AI writes invoice lines", "ours": "no", "rivals": 3, "cheapest": "Billmoor Plus, €59", "words": "Invoices that write themselves", "put_in": "Studio"}, {"what": "Slack reminders", "ours": "no", "rivals": 3, "cheapest": "Clockfern Basic, €40", "words": "Daily Slack nudges", "put_in": "Studio"}, {"what": "Single sign-on", "ours": "no", "rivals": 3, "cheapest": "Hourmoor Business, €180", "words": "", "put_in": "Agency"}, {"what": "Profit per client", "ours": "partial", "rivals": 1, "cheapest": "Studioledge Scale, €419", "words": "Live margin by client", "put_in": "Top plan"}], "median": 120, "hidden": ["Paydrift"]};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const link = (u) => (/^https?:\/\//.test(u || "") ? esc(u) : "#");
+const SIGN = { EUR: "€", USD: "$", GBP: "£" }[D.currency];
+const money = (n) => (SIGN ? SIGN : D.currency + " ") + Math.round(n).toLocaleString("en");
+const day = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const WORD = { yes: "yes", partial: "partly", no: "no", unknown: "not stated" };
+const mark = (m) => `<span class="m ${m}" role="img" aria-label="${WORD[m]}" title="${WORD[m]}"></span>`;
+const tone = { Holds: "", "Needs proof": "w", "At risk": "b", "No prices": "n" };
+const us = D.us, riv = D.rivals, J = D.jobs.length;
+const step = (n) => (n % 1 ? n.toFixed(1) : n);
+const best = (c) => D.jobs.map((_, i) => ["yes", "partial", "no", "unknown"].find((m) => c.plans.some((p) => p.jobs[i] === m)));
+const feat = (c, k) => (c.features || {})[k]?.mark || "unknown";
+const list = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+const barRows = [...riv.filter((r) => r.entry).map((r) => ({ n: r.name, p: r.plans.filter((p) => p.cost).sort((a, b) => a.cost - b.cost)[0] })),
+  ...us.plans.filter((p) => p.cost).map((p) => ({ n: `${us.name} ${p.name}`, p, u: 1 }))].sort((a, b) => a.p.cost - b.p.cost);
+// Addresses ending in .example are samples, so they are not linked.
+const named = (c) => /^https?:\/\/[^/]+\.example(\/|$)/.test(c.source) ? esc(c.name) : `<a href="${link(c.source)}">${esc(c.name)}</a>`;
+const maxBar = Math.max(...barRows.map((b) => b.p.cost), 1);
+
+document.title = D.title;
+document.getElementById("app").innerHTML = `
+<h1>${esc(D.headline || D.title)}</h1>
+<p class="lead">${esc(D.subtitle)}. Prices a month for a team of ${D.team_size}, ${day(D.checked)}.</p>
+
+<section style="margin-top:40px"><h2>What you pay and what it does</h2>
+<p class="sub">Further right costs more. Each step up is one more job: ${D.jobs.map(esc).join(", ").toLowerCase()}.</p>
+<div class="map" id="map"></div>
+<div class="key"><span><i class="u"></i>${esc(us.name)}</span><span><i></i>Rivals, cheapest to biggest plan</span></div>
+${D.hidden.length ? `<p class="sm mut" style="margin-top:10px">No public price: ${D.hidden.map(esc).join(", ")}.</p>` : ""}</section>
+
+<section><h2>Does our price hold up?</h2>
+<div class="ver">${D.verdicts.map((v) => `<div><h3>${esc(us.name)} ${esc(v.plan)}</h3><div class="p">${money(v.cost)} <small>a month, ${step(v.depth)} of ${J} jobs</small></div><span class="t ${tone[v.verdict]}">${esc(v.verdict)}</span><p style="margin-top:10px">${esc(v.text)}</p></div>`).join("")}</div>
+<h3 style="margin-top:44px">Cheapest paid plan that fits ${D.team_size} people</h3>
+<div class="bars">${barRows.map((b) => `<div class="bar ${b.u ? "u" : ""}"><span>${esc(b.n)}</span><div><i style="width:${(b.p.cost / maxBar) * 78}%"></i><b>${money(b.p.cost)}</b></div></div>`).join("")}</div></section>
+
+<section><h2>Who has what</h2><p class="sub">Full is yes, half is partly, empty is no. A question mark means their page doesn’t say.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Feature comparison"><table class="mx"><thead><tr><th></th><th class="u">${esc(us.name)}</th>${riv.map((r) => `<th>${esc(r.name)}</th>`).join("")}</tr></thead><tbody>
+<tr class="grp"><th colspan="${riv.length + 2}">The job</th></tr>
+${D.jobs.map((j, i) => `<tr><th>${esc(j)}</th><td class="u">${mark(best(us)[i])}</td>${riv.map((r) => `<td>${mark(best(r)[i])}</td>`).join("")}</tr>`).join("")}
+<tr class="grp"><th colspan="${riv.length + 2}">The details</th></tr>
+${D.features.map((f) => `<tr><th>${esc(f.label)}</th><td class="u">${mark(feat(us, f.key))}</td>${riv.map((r) => `<td>${mark(feat(r, f.key))}</td>`).join("")}</tr>`).join("")}
+</tbody></table></div></section>
+
+<section><h2>Closest rivals first</h2><p class="sub">The percentage is how much of your buyer and your job they share.</p>
+<div class="riv">${riv.map((r) => `<article class="rv"><header><h3>${named(r)}</h3><span>${r.close}% close</span></header>
+<p style="margin-top:4px">${esc(r.why)}</p><div class="chips">${r.we_only.map((x) => `<span class="t">We have: ${esc(x)}</span>`).join("")}${r.they_only.map((x) => `<span class="t w">They have: ${esc(x)}</span>`).join("")}${r.we_only.length + r.they_only.length ? "" : `<span class="t n">No confirmed difference in the details</span>`}</div>
+${r.say ? `<div class="say"><b>“${esc(r.say)}”</b>${esc(r.show)}</div>` : ""}</article>`).join("")}</div></section>
+
+${D.ideas.length ? `<section><h2>What rivals sell that we don’t</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Pricing ideas"><table><thead><tr><th>What</th><th>Us today</th><th>Rivals with it</th><th>Cheapest place to get it</th><th>In their words</th><th>Where it belongs</th></tr></thead><tbody>
+${D.ideas.map((i) => `<tr><td><b>${esc(i.what)}</b></td><td><span class="t ${i.ours === "no" ? "b" : "w"}">${i.ours === "no" ? "Missing" : "Partly"}</span></td><td>${i.rivals} of ${riv.length}</td><td>${esc(i.cheapest)}</td><td>${i.words ? `“${esc(i.words)}”` : ""}</td><td>${esc(i.put_in)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+
+<section class="two"><div><h2>Where we win</h2>${list(D.win)}</div><div><h2>Where we lose</h2>${list(D.lose)}</div></section>
+${D.moves?.length ? `<section><h2>What to do next</h2><ol class="mv">${D.moves.map((m) => `<li><b>${esc(m.do)}</b>${esc(m.why)}</li>`).join("")}</ol></section>` : ""}
+
+<section><h2>Every price and its source</h2><div class="wrap" tabindex="0" role="region" aria-label="Sources"><table><thead><tr><th>Company</th><th>Plan</th><th>Published price</th><th>For ${D.team_size} people</th><th>Jobs</th><th>Note</th><th>Checked</th></tr></thead><tbody>
+${[us, ...riv].map((c) => c.plans.map((p, i) => `<tr><td>${i ? "" : named(c)}</td><td>${esc(p.name)}</td><td>${p.price == null ? "not public" : p.price === 0 ? "free" : `${esc(p.currency || D.currency)} ${p.price.toLocaleString("en", { maximumFractionDigits: 0 })}${p.per === "user" ? " per user" : ""}`}</td><td>${p.price == null ? "" : p.price === 0 ? "free" : p.cost ? money(p.cost) : "too few seats"}</td><td>${step(p.depth)} of ${J}</td><td>${esc(p.note)}</td><td style="white-space:nowrap">${esc(c.checked)}</td></tr>`).join("")).join("")}
+</tbody></table></div></section>
+<footer><p>${esc(D.maker)} Partly counts as half a job. Prices exclude VAT${D.rates_note ? ` and use ${esc(D.rates_note)}` : ""}.</p><p>Made with <a href="https://www.avo42.com/b2b-skills/competitor-analysis/">Competitor analysis</a>, a free skill for Claude.</p></footer>`;
+
+/* The map. Log scale for price; companies at the same height get their own lane so lines never hide each other. */
+const box = document.getElementById("map");
+function draw() {
+  const W = Math.max(box.clientWidth - 24, 280), small = W < 620, H = small ? 500 : 430;
+  const L = small ? 46 : 64, R = small ? 18 : 120, T = 34, B = 44;
+  const comp = [...riv, { ...us, u: 1 }].map((c) => ({ ...c, pts: c.plans.filter((p) => p.cost).sort((a, b) => a.cost - b.cost) })).filter((c) => c.pts.length);
+  const costs = comp.flatMap((c) => c.pts.map((p) => p.cost));
+  const lo = Math.log10(Math.min(...costs) * 0.8), hi = Math.log10(Math.max(...costs) * 1.15);
+  const X = (v) => L + ((Math.log10(v) - lo) / (hi - lo || 1)) * (W - L - R);
+  const minD = Math.max(0, Math.floor(Math.min(...comp.flatMap((c) => c.pts.map((p) => p.depth))) * 2) / 2 - 0.5);
+  const Y = (d) => T + ((J - d) / (J - minD)) * (H - T - B);
+  const lanes = {};
+  comp.forEach((c) => new Set(c.pts.map((p) => p.depth)).forEach((d) => (lanes[d] ||= []).push(c.name)));
+  const gap = small ? 15 : 17;
+  const y = (c, d) => Y(d) + (lanes[d].indexOf(c.name) - (lanes[d].length - 1) / 2) * gap;
+  const ticks = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].filter((t) => Math.log10(t) >= lo && Math.log10(t) <= hi);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price against how many jobs each plan does. The table at the end lists every point.">`;
+  for (let d = Math.ceil(minD); d <= J; d++) if (d > 0) s += `<line x1="${L}" x2="${W - 4}" y1="${Y(d)}" y2="${Y(d)}" stroke="#ECEAE3"/><text x="0" y="${Y(d) + 4}">${d} ${small ? "" : d === 1 ? "job" : "jobs"}</text>`;
+  ticks.forEach((t) => (s += `<text x="${X(t)}" y="${H - 14}" text-anchor="middle">${money(t)}</text>`));
+  comp.forEach((c) => {
+    const col = c.u ? "var(--us)" : "var(--rival)", pts = c.pts.map((p) => [X(p.cost), y(c, p.depth)]), z = pts[pts.length - 1];
+    s += `<g class="r" data-n="${esc(c.name)}"><polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${c.u ? 3.5 : 2}" stroke-linejoin="round"/>`;
+    pts.forEach(([a, b], i) => (s += `<circle cx="${a}" cy="${b}" r="${c.u ? 7.5 : 5}" fill="${col}" stroke="#fff" stroke-width="2"/><circle class="hit" data-n="${esc(c.name)}" data-i="${i}" cx="${a}" cy="${b}" r="14" fill="transparent"/>`));
+    if (c.u) pts.forEach(([a, b], i) => (s += `<text class="us" x="${a}" y="${b - 15}" text-anchor="middle">${esc(small ? c.pts[i].name : c.name + " " + c.pts[i].name)}</text>`));
+    else if (!small) s += `<text class="nm" x="${z[0] + 11}" y="${z[1] + 4}">${esc(c.name)}</text>`;
+    else { const right = z[0] + 10 + c.name.length * 6.6 > W; s += `<text class="nm" style="font-size:11.5px" x="${right ? pts[0][0] - 9 : z[0] + 9}" y="${(right ? pts[0][1] : z[1]) + 4}" text-anchor="${right ? "end" : "start"}">${esc(c.name)}</text>`; }
+    s += "</g>";
+  });
+  box.innerHTML = s + `</svg><div class="tip" role="status"></div>`;
+  const svg = box.querySelector("svg"), tip = box.querySelector(".tip");
+  const off = () => { svg.classList.remove("dim"); tip.classList.remove("on"); box.querySelectorAll(".on").forEach((e) => e.classList.remove("on")); };
+  box.querySelectorAll(".hit").forEach((h) => {
+    h.addEventListener("pointerenter", () => {
+      off();
+      const c = comp.find((x) => x.name === h.dataset.n), p = c.pts[h.dataset.i];
+      svg.classList.add("dim"); h.parentNode.classList.add("on");
+      tip.innerHTML = `<b>${esc(c.name)} ${esc(p.name)}</b><br>${money(p.cost)} a month for ${D.team_size} people<br>${D.jobs.filter((_, i) => p.jobs[i] === "yes").map(esc).join(", ") || "No full job"}${p.jobs.includes("partial") ? `<br>Partly: ${D.jobs.filter((_, i) => p.jobs[i] === "partial").map(esc).join(", ")}` : ""}`;
+      const a = h.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(a.left - b.left + 24, b.width - 268)) + "px";
+      tip.style.top = (a.top - b.top > b.height - 130 ? a.top - b.top - 90 : a.top - b.top + 26) + "px";
+      tip.classList.add("on");
+    });
+    h.addEventListener("pointerleave", off);
+  });
+}
+draw();
+let w = box.clientWidth;
+addEventListener("resize", () => { if (box.clientWidth !== w) { w = box.clientWidth; draw(); } });
+</script>
+</body>
+</html>

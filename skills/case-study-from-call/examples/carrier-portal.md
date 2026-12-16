@@ -1,8 +1,8 @@
 # Example: case study from a client interview
 
-> Test run on 15 Dec 2026 with a **sample** interview transcript (made-up client). The client agreed to be named in this scenario; everything still goes to them for approval.
+The client and the interview are invented.
 
-## Input (excerpt of the transcript)
+## The prompt (excerpt of the transcript)
 
 > **Us:** What was happening before?
 > **Jana (Head of Operations, Nordwind Logistik):** Three people did nothing but answer carriers asking "where's my payment?" Our old portal was held together with tape.
@@ -15,7 +15,7 @@
 >
 > Project facts: 14 weeks, SAP integration, live 2 June 2026.
 
-## Output
+## The result
 
 ### Headlines (3)
 1. How Nordwind Logistik cut carrier status emails from 600 to under 100 a month
@@ -32,14 +32,14 @@
 **What we did.**
 1. Mapped the payment and status flow with dispatchers and finance.
 2. Connected the portal to SAP so payment status updates the moment finance approves.
-3. [add: how it was rolled out to carriers – not covered in the interview]
+3. [add: how it was rolled out to carriers, not covered in the interview]
 
 **Results.**
-- Status emails: **about 600 → under 100 a month**.
+- Status emails: **from about 600 to under 100 a month**.
 - **Two of the three people** now work on carrier onboarding.
 - Carriers started recommending Nordwind to other carriers.
 
-> "The new portal shows payment status the moment finance approves." – Jana, Head of Operations, Nordwind Logistik
+> "The new portal shows payment status the moment finance approves." Jana, Head of Operations, Nordwind Logistik
 
 **What's next:** [ask the client].
 
@@ -50,14 +50,14 @@ Nordwind Logistik's carrier portal, built in 14 weeks with an SAP integration, c
 > "Where's my payment?"
 > Three people at Nordwind Logistik answered that question all day.
 > We built a carrier portal connected to SAP. Payment status now shows the moment finance approves.
-> Status emails: ~600 → under 100 a month. Two of those three people now onboard new carriers.
+> Status emails: from about 600 to under 100 a month. Two of those three people now onboard new carriers.
 > The part nobody expected: carriers started recommending Nordwind to other carriers.
 > Thank you, Jana and team. [link to case study]
 
 ### Approval email
-> **Subject:** Your case study – please check before we publish
+> **Subject:** Your case study, please check before we publish
 >
-> Hi Jana, thanks again for the interview. Attached is the draft. Before anything goes live, please confirm: (1) **the numbers** (600 → under 100 emails; 2 of 3 people moved), (2) **your quotes**, (3) **use of Nordwind's name and logo**. Change anything you like. Could you reply by **[date]**? Nothing is published without your OK.
+> Hi Jana, thanks again for the interview. Attached is the draft. Before anything goes live, please confirm: (1) **the numbers** (from 600 to under 100 emails; 2 of 3 people moved), (2) **your quotes**, (3) **use of Nordwind's name and logo**. Change anything you like. Could you reply by **[date]**? Nothing is published without your OK.
 
 ### Claims to confirm
 - [ ] ~600 status emails/month before, under 100 after

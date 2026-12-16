@@ -1,14 +1,14 @@
 # Example: filling a bank's vendor security questionnaire
 
-> Test run on 15 Dec 2026 with **sample** files: `sample-questionnaire.xlsx` (15 questions, made up) and `sample-sources.md` (a made-up company's policy, certificate, trust page, DPA and an old questionnaire). The answers were written into the same workbook with code: `sample-questionnaire-filled.xlsx`.
+The bank’s questions and the company’s documents are invented.
 
-## Input
+## The prompt
 
 > Fill in this vendor security questionnaire from the bank. Use our policy, ISO certificate, trust page, DPA and last year's questionnaire. Anything unclear goes to our CTO.
 
-## Output
+## The result
 
-**15 questions · 10 answered · 1 to review · 4 for owners (CTO 2, legal 1, HR 1).** Filled file: `sample-questionnaire-filled.xlsx` (same sheet; added Status and Source columns).
+**15 questions, 10 answered, 1 to review, 4 for owners (CTO 2, legal 1, HR 1).** Filled file: `sample-questionnaire-filled.xlsx` (same sheet; added Status and Source columns).
 
 ### Review
 | ID | Question | Draft answer | Why review |
@@ -34,4 +34,4 @@
 - Marked the DR answer "Partial" because the only evidence is older than 12 months.
 
 ### Answer library (saved for next time)
-`question → approved answer → source → date`: rows 1.1–7.1 with status Answered, ready to reuse once legal and the CTO close the open points.
+`question, approved answer, source, date`: rows 1.1–7.1 with status Answered, ready to reuse once legal and the CTO close the open points.
