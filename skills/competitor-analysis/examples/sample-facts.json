@@ -1,0 +1,719 @@
+{
+  "title": "Tallybrook and 6 rivals",
+  "subtitle": "Time tracking and invoicing for agencies, with invented companies",
+  "checked": "2026-12-16",
+  "currency": "EUR",
+  "team_size": 10,
+  "rates": {
+    "USD": 0.9317
+  },
+  "rates_note": "the rate of 15 December 2026",
+  "maker": "A sample board with invented companies.",
+  "jobs": [
+    "Tracks time",
+    "Builds the invoice",
+    "Chases late payers",
+    "Shows profit per client"
+  ],
+  "features": [
+    {
+      "key": "free",
+      "label": "Free plan"
+    },
+    {
+      "key": "budget",
+      "label": "Budget alerts"
+    },
+    {
+      "key": "retainers",
+      "label": "Retainers"
+    },
+    {
+      "key": "approval",
+      "label": "Client approves hours"
+    },
+    {
+      "key": "margin",
+      "label": "Profit per client"
+    },
+    {
+      "key": "ai",
+      "label": "AI writes invoice lines"
+    },
+    {
+      "key": "xero",
+      "label": "Xero and QuickBooks"
+    },
+    {
+      "key": "slack",
+      "label": "Slack reminders"
+    },
+    {
+      "key": "mobile",
+      "label": "Mobile app"
+    },
+    {
+      "key": "sso",
+      "label": "Single sign-on"
+    },
+    {
+      "key": "users",
+      "label": "Unlimited users"
+    }
+  ],
+  "us": {
+    "name": "Tallybrook",
+    "source": "https://tallybrook.example/pricing",
+    "checked": "2026-12-16",
+    "plans": [
+      {
+        "name": "Free",
+        "price": 0,
+        "currency": "EUR",
+        "per": "company",
+        "max_users": null,
+        "jobs": [
+          "yes",
+          "no",
+          "no",
+          "no"
+        ],
+        "note": ""
+      },
+      {
+        "name": "Studio",
+        "price": 89,
+        "currency": "EUR",
+        "per": "company",
+        "max_users": null,
+        "jobs": [
+          "yes",
+          "yes",
+          "yes",
+          "no"
+        ],
+        "note": "billed yearly"
+      },
+      {
+        "name": "Agency",
+        "price": 219,
+        "currency": "EUR",
+        "per": "company",
+        "max_users": null,
+        "jobs": [
+          "yes",
+          "yes",
+          "yes",
+          "partial"
+        ],
+        "note": "billed yearly"
+      }
+    ],
+    "features": {
+      "free": {
+        "mark": "yes",
+        "plan": "Free"
+      },
+      "budget": {
+        "mark": "yes",
+        "plan": "Studio"
+      },
+      "retainers": {
+        "mark": "yes",
+        "plan": "Studio"
+      },
+      "approval": {
+        "mark": "yes",
+        "plan": "Agency"
+      },
+      "margin": {
+        "mark": "partial",
+        "plan": "Agency"
+      },
+      "ai": {
+        "mark": "no"
+      },
+      "xero": {
+        "mark": "yes",
+        "plan": "Studio"
+      },
+      "slack": {
+        "mark": "no"
+      },
+      "mobile": {
+        "mark": "yes",
+        "plan": "Free"
+      },
+      "sso": {
+        "mark": "no"
+      },
+      "users": {
+        "mark": "yes",
+        "plan": "Studio"
+      }
+    }
+  },
+  "rivals": [
+    {
+      "name": "Clockfern",
+      "source": "https://clockfern.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "yes",
+      "why": "Same small agencies, at the lowest price. Stops once the invoice is out.",
+      "plans": [
+        {
+          "name": "Basic",
+          "price": 4,
+          "currency": "EUR",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "no",
+            "no",
+            "no"
+          ],
+          "note": "billed yearly"
+        },
+        {
+          "name": "Pro",
+          "price": 9,
+          "currency": "EUR",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "yes",
+            "no",
+            "no"
+          ],
+          "note": "billed yearly"
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "yes",
+          "plan": "Pro"
+        },
+        "retainers": {
+          "mark": "unknown"
+        },
+        "approval": {
+          "mark": "no"
+        },
+        "margin": {
+          "mark": "no"
+        },
+        "ai": {
+          "mark": "unknown"
+        },
+        "xero": {
+          "mark": "yes",
+          "plan": "Pro"
+        },
+        "slack": {
+          "mark": "yes",
+          "plan": "Basic",
+          "words": "Daily Slack nudges"
+        },
+        "mobile": {
+          "mark": "yes",
+          "plan": "Basic"
+        },
+        "sso": {
+          "mark": "unknown"
+        },
+        "users": {
+          "mark": "no"
+        }
+      },
+      "say": "Clockfern is €4",
+      "show": "Per person. For 10 people Pro costs €90, and nobody chases the late invoices.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://clockfern.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://clockfern.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Hourmoor",
+      "source": "https://hourmoor.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "yes",
+      "why": "The closest match. Priced per person, so it gets expensive as the team grows.",
+      "plans": [
+        {
+          "name": "Team",
+          "price": 12,
+          "currency": "EUR",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "yes",
+            "partial",
+            "no"
+          ],
+          "note": "billed yearly"
+        },
+        {
+          "name": "Business",
+          "price": 18,
+          "currency": "EUR",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "yes",
+            "yes",
+            "no"
+          ],
+          "note": "billed yearly"
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "retainers": {
+          "mark": "yes",
+          "plan": "Business"
+        },
+        "approval": {
+          "mark": "yes",
+          "plan": "Business"
+        },
+        "margin": {
+          "mark": "unknown"
+        },
+        "ai": {
+          "mark": "yes",
+          "plan": "Business",
+          "words": "Invoices that write themselves"
+        },
+        "xero": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "slack": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "mobile": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "sso": {
+          "mark": "yes",
+          "plan": "Business"
+        },
+        "users": {
+          "mark": "no"
+        }
+      },
+      "say": "We already use Hourmoor",
+      "show": "Same three jobs for €180 a month at 10 people. Studio is €89, however many you hire.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://hourmoor.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://hourmoor.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Studioledge",
+      "source": "https://studioledge.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "partial",
+      "why": "Sells to agencies of 50 and more. The only one that does all four jobs.",
+      "plans": [
+        {
+          "name": "Core",
+          "price": 19,
+          "currency": "USD",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "yes",
+            "no",
+            "partial"
+          ],
+          "note": ""
+        },
+        {
+          "name": "Scale",
+          "price": 45,
+          "currency": "USD",
+          "per": "user",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ],
+          "note": ""
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "yes",
+          "plan": "Core"
+        },
+        "retainers": {
+          "mark": "yes",
+          "plan": "Core"
+        },
+        "approval": {
+          "mark": "yes",
+          "plan": "Scale"
+        },
+        "margin": {
+          "mark": "yes",
+          "plan": "Scale",
+          "words": "Live margin by client"
+        },
+        "ai": {
+          "mark": "yes",
+          "plan": "Scale"
+        },
+        "xero": {
+          "mark": "yes",
+          "plan": "Core"
+        },
+        "slack": {
+          "mark": "unknown"
+        },
+        "mobile": {
+          "mark": "unknown"
+        },
+        "sso": {
+          "mark": "yes",
+          "plan": "Scale"
+        },
+        "users": {
+          "mark": "no"
+        }
+      },
+      "say": "Studioledge shows our margins",
+      "show": "It does, for €419. Ask whether they need it live or once a month.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://studioledge.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://studioledge.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Billmoor",
+      "source": "https://billmoor.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "partial",
+      "why": "Freelancers and tiny studios. Strong on getting paid, no timesheets.",
+      "plans": [
+        {
+          "name": "Start",
+          "price": 29,
+          "currency": "EUR",
+          "per": "company",
+          "max_users": null,
+          "jobs": [
+            "no",
+            "yes",
+            "partial",
+            "no"
+          ],
+          "note": "billed yearly"
+        },
+        {
+          "name": "Plus",
+          "price": 59,
+          "currency": "EUR",
+          "per": "company",
+          "max_users": null,
+          "jobs": [
+            "no",
+            "yes",
+            "yes",
+            "no"
+          ],
+          "note": "billed yearly"
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "no"
+        },
+        "retainers": {
+          "mark": "yes",
+          "plan": "Plus"
+        },
+        "approval": {
+          "mark": "no"
+        },
+        "margin": {
+          "mark": "no"
+        },
+        "ai": {
+          "mark": "yes",
+          "plan": "Plus",
+          "words": "AI line items"
+        },
+        "xero": {
+          "mark": "yes",
+          "plan": "Start"
+        },
+        "slack": {
+          "mark": "unknown"
+        },
+        "mobile": {
+          "mark": "yes",
+          "plan": "Start"
+        },
+        "sso": {
+          "mark": "no"
+        },
+        "users": {
+          "mark": "yes",
+          "plan": "Plus"
+        }
+      },
+      "say": "Billmoor gets us paid",
+      "show": "It does. You still need a second tool for the hours.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://billmoor.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://billmoor.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Plumlog",
+      "source": "https://plumlog.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "partial",
+      "why": "A time tracker first. Profit reports come with the Team plan.",
+      "plans": [
+        {
+          "name": "Solo",
+          "price": 15,
+          "currency": "EUR",
+          "per": "company",
+          "max_users": 1,
+          "jobs": [
+            "yes",
+            "no",
+            "no",
+            "no"
+          ],
+          "note": "1 user"
+        },
+        {
+          "name": "Team",
+          "price": 149,
+          "currency": "EUR",
+          "per": "company",
+          "max_users": null,
+          "jobs": [
+            "yes",
+            "partial",
+            "no",
+            "no"
+          ],
+          "note": "up to 15 users"
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "retainers": {
+          "mark": "no"
+        },
+        "approval": {
+          "mark": "unknown"
+        },
+        "margin": {
+          "mark": "partial",
+          "plan": "Team"
+        },
+        "ai": {
+          "mark": "no"
+        },
+        "xero": {
+          "mark": "no"
+        },
+        "slack": {
+          "mark": "yes",
+          "plan": "Team"
+        },
+        "mobile": {
+          "mark": "yes",
+          "plan": "Solo"
+        },
+        "sso": {
+          "mark": "unknown"
+        },
+        "users": {
+          "mark": "no"
+        }
+      },
+      "say": "Plumlog has nicer timesheets",
+      "show": "Ask who turns them into invoices at the end of the month.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://plumlog.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://plumlog.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Paydrift",
+      "source": "https://paydrift.example/pricing",
+      "checked": "2026-12-16",
+      "same_buyer": "no",
+      "why": "Collects late invoices for finance teams.",
+      "plans": [
+        {
+          "name": "Standard",
+          "price": null,
+          "currency": "EUR",
+          "per": "company",
+          "max_users": null,
+          "jobs": [
+            "no",
+            "no",
+            "yes",
+            "no"
+          ],
+          "note": "price on request"
+        }
+      ],
+      "features": {
+        "free": {
+          "mark": "no"
+        },
+        "budget": {
+          "mark": "unknown"
+        },
+        "retainers": {
+          "mark": "unknown"
+        },
+        "approval": {
+          "mark": "unknown"
+        },
+        "margin": {
+          "mark": "unknown"
+        },
+        "ai": {
+          "mark": "unknown"
+        },
+        "xero": {
+          "mark": "yes",
+          "plan": "Standard"
+        },
+        "slack": {
+          "mark": "unknown"
+        },
+        "mobile": {
+          "mark": "unknown"
+        },
+        "sso": {
+          "mark": "yes",
+          "plan": "Standard"
+        },
+        "users": {
+          "mark": "unknown"
+        }
+      },
+      "say": "Finance wants Paydrift",
+      "show": "A different job. It starts when the invoice is already late.",
+      "alive": [
+        {
+          "signal": "Pricing page read in full",
+          "url": "https://paydrift.example/pricing",
+          "date": "2026-12-16"
+        },
+        {
+          "signal": "Release note from November",
+          "url": "https://paydrift.example/changelog",
+          "date": "2026-11-24"
+        }
+      ]
+    }
+  ],
+  "headline": "Studio does three of the four jobs for €89. The next plan that does costs €180.",
+  "win": [
+    "Studio costs €89 for the whole team. Hourmoor does the same jobs for €180.",
+    "Unlimited users on paid plans. Four of the six rivals charge per person or cap seats.",
+    "A free plan that keeps working."
+  ],
+  "lose": [
+    "AI invoice lines. Three rivals have them, we don’t.",
+    "Slack reminders. Clockfern has them from €40.",
+    "Live profit per client. Ours is a monthly report."
+  ],
+  "moves": [
+    {
+      "do": "Put Slack reminders in Studio",
+      "why": "The cheapest rival already has them, so buyers expect them at €89."
+    },
+    {
+      "do": "Finish live profit reports",
+      "why": "Agency at €219 is the plan that needs proof. This is what separates it from Hourmoor at €180."
+    },
+    {
+      "do": "Say “for the whole team” next to the price",
+      "why": "Most rivals charge per person. It’s the easiest difference to explain."
+    }
+  ]
+}
